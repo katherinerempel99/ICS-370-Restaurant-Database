@@ -15,9 +15,9 @@ class MenuCategory(models.Model):
 
 
 class Item(models.Model):
-    itemID = models.CharField(
+    itemID = models.CharField( 
         db_column='itemID',
-        primary_key=True,
+        primary_key=True, # overrides id
         max_length=8
     )
     itemName = models.CharField(
@@ -36,7 +36,7 @@ class Item(models.Model):
         db_table = 'Item'
 
     def __str__(self):
-        return self.itemName
+        return (f"ID:{self.itemID}, Name:{self.itemName}")
 
 
 class Menu(models.Model):
