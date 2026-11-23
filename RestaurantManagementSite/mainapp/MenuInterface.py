@@ -102,19 +102,21 @@ class MenuInterface(ABC):
         fd.close()
         
         # Following code will filter out recipeID from records
-        if recipeID in data.keys():
-            temp = pd.DataFrame(columns=["id"])
-            temp["id"] = [i]
+        for recipe in data['recipe']:
+            if recipe['id'] == recipeID:
+                # print("Found recipe!")
+                temp = pd.DataFrame(columns=['name','price']) # creates an empty table with two columns
+                temp['name'] = [recipe] # adds a row
 
-            for j in data[i].keys():
-                temp[j] = data[i][j]
+                for i in data['recipe']:
+                    temp[i] = data['recipe'][i]
 
             from IPython.display import display
             display(temp)
             
         else:
             print("You have entered wrong product ID that is not present in database!")
-    # display("R101")
+    display("R101")
 
 
 class Test(MenuInterface):

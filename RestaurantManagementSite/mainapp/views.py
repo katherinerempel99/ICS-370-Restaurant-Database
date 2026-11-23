@@ -89,7 +89,7 @@ def inventory_list(request):
         quantity_text = request.POST.get("quantity", "").strip()
 
         # Validate selected item
-        if not Item.objects.filter(itemid=item_id).exists():
+        if not Item.objects.filter(itemID=item_id).exists():
             messages.error(
                 request,
                 "Please select a valid item."
@@ -97,7 +97,7 @@ def inventory_list(request):
             return redirect("inventory_list")
 
         # Validate selected store
-        if not Store.objects.filter(storeid=store_id).exists():
+        if not Store.objects.filter(storeID=store_id).exists():
             messages.error(
                 request,
                 "Please select a valid store."
@@ -237,8 +237,8 @@ def inventory_list(request):
         return redirect("inventory_list")
 
     # Retrieve available items and stores
-    items = Item.objects.all().order_by("itemname")
-    stores = Store.objects.all().order_by("storeid")
+    items = Item.objects.all().order_by("itemName")
+    stores = Store.objects.all().order_by("storeID")
 
     # Retrieve current inventory records
     with connection.cursor() as cursor:

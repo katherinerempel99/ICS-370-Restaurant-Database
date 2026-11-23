@@ -14,9 +14,9 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name='Item',
             fields=[
-                ('itemid', models.CharField(db_column='itemID', max_length=8, primary_key=True, serialize=False)),
-                ('itemname', models.CharField(db_column='itemName', max_length=64)),
-                ('allergyinfo', models.CharField(blank=True, db_column='allergyInfo', max_length=64, null=True)),
+                ('itemID', models.CharField(db_column='itemID', max_length=8, primary_key=True, serialize=False)),
+                ('itemName', models.CharField(db_column='itemName', max_length=64)),
+                ('allergyInfo', models.CharField(blank=True, db_column='allergyInfo', max_length=64, null=True)),
             ],
             options={
                 'db_table': 'Item',
@@ -26,8 +26,8 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name='Menu',
             fields=[
-                ('menuid', models.CharField(db_column='menuID', max_length=8, primary_key=True, serialize=False)),
-                ('servingsize', models.CharField(blank=True, db_column='servingSize', max_length=64, null=True)),
+                ('menuID', models.CharField(db_column='menuID', max_length=8, primary_key=True, serialize=False)),
+                ('servingSize', models.CharField(blank=True, db_column='servingSize', max_length=64, null=True)),
             ],
             options={
                 'db_table': 'Menu',
@@ -48,8 +48,8 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name='Recipe',
             fields=[
-                ('recipeid', models.CharField(db_column='recipeID', max_length=8, primary_key=True, serialize=False)),
-                ('recipename', models.CharField(blank=True, db_column='recipeName', max_length=64, null=True)),
+                ('recipeID', models.CharField(db_column='recipeID', max_length=8, primary_key=True, serialize=False)),
+                ('recipeName', models.CharField(blank=True, db_column='recipeName', max_length=64, null=True)),
             ],
             options={
                 'db_table': 'Recipe',

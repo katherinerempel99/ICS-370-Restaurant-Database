@@ -27,9 +27,9 @@ Inventory Management
                 <label for="itemID" class="form-label">Select Item</label>
                 <select name="itemID" id="itemID" class="form-select" required>
                     <option value="">Choose an item</option>
-                    {% for item in items %}
-                    <option value="{{ item.itemid }}">
-                        {{ item.itemname }} ({{ item.itemid }})
+                    {% for Item in items %}
+                    <option value="{{ Item.itemID }}">
+                        {{ Item.itemName }} ({{ Item.itemID }})
                     </option>
                     {% endfor %}
                 </select>
@@ -39,9 +39,9 @@ Inventory Management
                 <label for="storeID" class="form-label">Select Store</label>
                 <select name="storeID" id="storeID" class="form-select" required>
                     <option value="">Choose a store</option>
-                    {% for store in stores %}
-                    <option value="{{ store.storeid }}">
-                        {{ store.address }} ({{ store.storeid }})
+                    {% for Store in stores %}
+                    <option value="{{ store.storeID }}">
+                        {{ Store.address }} ({{ Store.storeID }})
                     </option>
                     {% endfor %}
                 </select>
@@ -170,11 +170,11 @@ Inventory Management
             </tr>
         </thead>
         <tbody>
-            {% for store in stores %}
+            {% for Store in stores %}
             <tr>
-                <td>{{ store.storeid }}</td>
-                <td>{{ store.address }}</td>
-                <td>{{ store.hours|default:"Not available" }}</td>
+                <td>{{ Store.storeID }}</td>
+                <td>{{ Store.address }}</td>
+                <td>{{ Store.hours|default:"Not available" }}</td>
             </tr>
             {% empty %}
             <tr>

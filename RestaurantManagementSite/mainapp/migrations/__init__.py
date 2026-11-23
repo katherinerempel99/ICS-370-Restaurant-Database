@@ -1,0 +1,1 @@
+# Migrations are Django's way of propagating changes we make to our models like adding a new field or changing a field type into the database schema.

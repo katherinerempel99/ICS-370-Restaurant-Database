@@ -15,16 +15,16 @@ class MenuCategory(models.Model):
 
 
 class Item(models.Model):
-    itemid = models.CharField(
+    itemID = models.CharField(
         db_column='itemID',
         primary_key=True,
         max_length=8
     )
-    itemname = models.CharField(
+    itemName = models.CharField(
         db_column='itemName',
         max_length=64
     )
-    allergyinfo = models.CharField(
+    allergyInfo = models.CharField(
         db_column='allergyInfo',
         max_length=64,
         blank=True,
@@ -36,11 +36,11 @@ class Item(models.Model):
         db_table = 'Item'
 
     def __str__(self):
-        return self.itemname
+        return self.itemName
 
 
 class Menu(models.Model):
-    menuid = models.CharField(
+    menuID = models.CharField(
         db_column='menuID',
         primary_key=True,
         max_length=8
@@ -50,7 +50,7 @@ class Menu(models.Model):
         models.DO_NOTHING,
         db_column='category'
     )
-    servingsize = models.CharField(
+    servingSize = models.CharField(
         db_column='servingSize',
         max_length=64,
         blank=True,
@@ -62,16 +62,16 @@ class Menu(models.Model):
         db_table = 'Menu'
 
     def __str__(self):
-        return self.menuid
+        return self.menuID
 
 
 class Recipe(models.Model):
-    recipeid = models.CharField(
+    recipeID = models.CharField(
         db_column='recipeID',
         primary_key=True,
         max_length=8
     )
-    recipename = models.CharField(
+    recipeName = models.CharField(
         db_column='recipeName',
         max_length=64,
         blank=True,
@@ -83,11 +83,11 @@ class Recipe(models.Model):
         db_table = 'Recipe'
 
     def __str__(self):
-        return self.recipename or self.recipeid
+        return (f"ID:{self.recipeID}: Name: {self.recipeName}")
 
 
 class Store(models.Model):
-    storeid = models.CharField(
+    storeID = models.CharField(
         db_column='storeID',
         primary_key=True,
         max_length=8
@@ -106,7 +106,7 @@ class Store(models.Model):
         blank=True,
         null=True
     )
-    storeemail = models.CharField(
+    storeEmail = models.CharField(
         db_column='storeEmail',
         max_length=50,
         blank=True,
@@ -118,4 +118,4 @@ class Store(models.Model):
         db_table = 'Store'
 
     def __str__(self):
-        return self.address or self.storeid
+        return self.address or self.storeID
