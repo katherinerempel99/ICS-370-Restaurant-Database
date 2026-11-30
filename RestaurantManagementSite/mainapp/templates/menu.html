@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+
+{% block title %}Menu Management{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">Menu Management</h1>
+
+<!-- Success and error messages -->
+{% for message in messages %}
+<div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} alert-dismissible fade show">
+    {{ message }}
+    <button type="button" class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Close"></button>
+</div>
+{% endfor %}
+
+{% if user.is_authenticated and user.is_staff %}
+
+<!-- Add and Edit Menu Form -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0" id="formTitle">Add Menu Item</h5>
+    </div>
+
+    <div class="card-body">
+        <form method="POST" id="menuForm">
+            {% csrf_token %}
+
+            <input type="hidden" name="action"
+                   id="formAction" value="add">
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <label for="menuID" class="form-label">
+                        Menu ID
+                    </label>
+                    <input type="text" name="menuID"
+                           id="menuID" class="form-control"
+                           maxlength="8" placeholder="M120"
+                           required>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="recipeID" class="form-label">
+                        Recipe
+                    </label>
+                    <select name="recipeID" id="recipeID"
+                            class="form-select" required>
+                        <option value="">Select a recipe</option>
+
+                        {% for recipe in recipes %}
+                        <option value="{{ recipe.recipeID }}">
+                            {{ recipe.recipeName }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="categoryID" class="form-label">
+                        Category
+                    </label>
+                    <select name="categoryID" id="categoryID"
+                            class="form-select" required>
+                        <option value="">Select a category</option>
+
+                        {% for category in categories %}
+                        <option value="{{ category.id }}"
+                                data-category="{{ category.category }}">
+                            {{ category.category }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="menuName" class="form-label">
+                        Menu Name
+                    </label>
+                    <input type="text" name="menuName"
+                           id="menuName" class="form-control"
+                           maxlength="64" required>
+                </div>
+
+                <div class="col-md-3">
+                    <label for="menuPrice" class="form-label">
+                        Price ($)
+                    </label>
+                    <input type="number" name="menuPrice"
+                           id="menuPrice" class="form-control"
+                           min="0" max="99999999.99" step="0.01">
+                </div>
+
+                <div class="col-md-3">
+                    <label for="servingSize" class="form-label">
+                        Serving Size
+                    </label>
+                    <input type="text" name="servingSize"
+                           id="servingSize" class="form-control"
+                           maxlength="64">
+                </div>
+
+                <div class="col-12">
+                    <label for="allergyInfo" class="form-label">
+                        Allergy Information
+                    </label>
+                    <input type="text" name="allergyInfo"
+                           id="allergyInfo" class="form-control"
+                           maxlength="64">
+                </div>
+
+                <div class="col-12">
+                    <button type="submit"
+                            class="btn btn-success"
+                            id="submitButton">
+                        Add Menu Item
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            id="cancelButton"
+                            onclick="resetMenuForm()"
+                            hidden>
+                        Cancel Edit
+                    </button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endif %}
+
+<!-- Menu Records -->
+<div class="card shadow-sm">
+
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Current Menu</h5>
+    </div>
+
+    <div class="card-body">
+
+        <p class="text-muted">
+            Total menu records: {{ menu_records|length }}
+        </p>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Menu ID</th>
+                        <th>Recipe ID</th>
+                        <th>Menu Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Serving Size</th>
+                        <th>Allergy Information</th>
+
+                        {% if user.is_authenticated and user.is_staff %}
+                        <th>Actions</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in menu_records %}
+                    <tr>
+                        <td>{{ record.menuID }}</td>
+                        <td>{{ record.recipeID|default_if_none:"—" }}</td>
+                        <td>{{ record.menuName|default_if_none:"Not assigned" }}</td>
+                        <td>{{ record.category }}</td>
+
+                        <td>
+                            {% if record.menuPrice != None %}
+                                ${{ record.menuPrice|floatformat:2 }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+
+                        <td>{{ record.servingSize|default_if_none:"—" }}</td>
+                        <td>{{ record.allergyInfo|default_if_none:"—" }}</td>
+
+                        {% if user.is_authenticated and user.is_staff %}
+                        <td class="text-nowrap">
+
+                            <button type="button"
+                                    class="btn btn-warning btn-sm"
+                                    data-menu-id="{{ record.menuID }}"
+                                    data-recipe-id="{{ record.recipeID|default_if_none:'' }}"
+                                    data-menu-name="{{ record.menuName|default_if_none:'' }}"
+                                    data-category="{{ record.category }}"
+                                    data-price="{{ record.menuPrice|default_if_none:'' }}"
+                                    data-serving-size="{{ record.servingSize|default_if_none:'' }}"
+                                    data-allergy-info="{{ record.allergyInfo|default_if_none:'' }}"
+                                    onclick="editMenu(this)">
+                                Edit
+                            </button>
+
+                            <form method="POST"
+                                  action="{% url 'menu_remove' record.menuID %}"
+                                  class="d-inline"
+                                  onsubmit="return confirm('Remove this menu item?');">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Remove
+                                </button>
+                            </form>
+
+                        </td>
+                        {% endif %}
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="{% if user.is_authenticated and user.is_staff %}8{% else %}7{% endif %}"
+                            class="text-center text-muted">
+                            No menu records found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+{% if user.is_authenticated and user.is_staff %}
+
+<script>
+function editMenu(button) {
+    const data = button.dataset;
+
+    document.getElementById("formAction").value = "update";
+
+    document.getElementById("menuID").value = data.menuId;
+    document.getElementById("menuID").readOnly = true;
+
+    document.getElementById("recipeID").value = data.recipeId;
+    document.getElementById("menuName").value = data.menuName;
+    document.getElementById("menuPrice").value = data.price;
+    document.getElementById("servingSize").value = data.servingSize;
+    document.getElementById("allergyInfo").value = data.allergyInfo;
+
+    const categorySelect = document.getElementById("categoryID");
+
+    for (const option of categorySelect.options) {
+        if (option.dataset.category === data.category) {
+            categorySelect.value = option.value;
+            break;
+        }
+    }
+
+    document.getElementById("formTitle").textContent =
+        "Edit Menu Item";
+
+    document.getElementById("submitButton").textContent =
+        "Save Changes";
+
+    document.getElementById("cancelButton").hidden = false;
+
+    document.getElementById("menuForm").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function resetMenuForm() {
+    document.getElementById("menuForm").reset();
+
+    document.getElementById("formAction").value = "add";
+    document.getElementById("menuID").readOnly = false;
+
+    document.getElementById("formTitle").textContent =
+        "Add Menu Item";
+
+    document.getElementById("submitButton").textContent =
+        "Add Menu Item";
+
+    document.getElementById("cancelButton").hidden = true;
+}
+</script>
+
+{% endif %}
+
+{% endblock %}

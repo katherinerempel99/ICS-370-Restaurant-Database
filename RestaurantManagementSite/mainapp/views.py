@@ -6,7 +6,10 @@ from django.contrib import messages
 from django.db import connection, transaction
 from django.shortcuts import render, redirect
 
-from .models import Item, Store
+from .models import Item, Store, MenuCategory, Recipe
+from .MenuInterface import MenuInterface
+from django.db import DatabaseError
+from django.core.exceptions import PermissionDenied
 
 from pathlib import Path
 
@@ -274,3 +277,112 @@ def inventory_list(request):
     }
 
     return render(request, "inventory.html", context)
+
+    # Menu Management page
+def menu_list(request):
+    menu = MenuInterface()
+
+    if request.method == "POST":
+
+        # Only staff can modify menu records
+        if not request.user.is_authenticated or not request.user.is_staff:
+            raise PermissionDenied
+
+        action = request.POST.get("action", "")
+        menu_id = request.POST.get("menuID", "").strip()
+        recipe_id = request.POST.get("recipeID", "").strip()
+        category_id = request.POST.get("categoryID", "").strip()
+        menu_name = request.POST.get("menuName", "").strip()
+        price_text = request.POST.get("menuPrice", "").strip()
+        serving_size = request.POST.get("servingSize", "").strip()
+        allergy_info = request.POST.get("allergyInfo", "").strip()
+
+        try:
+            if action not in ("add", "update"):
+                raise ValueError("Invalid menu action.")
+
+            if not menu_id or len(menu_id) > 8:
+                raise ValueError("Enter a valid menu ID.")
+
+            if not recipe_id or len(recipe_id) > 8:
+                raise ValueError("Select a valid recipe.")
+
+            if not menu_name or len(menu_name) > 64:
+                raise ValueError(
+                    "Menu name must contain 1 to 64 characters."
+                )
+
+            if len(serving_size) > 64 or len(allergy_info) > 64:
+                raise ValueError(
+                    "Serving size and allergy information "
+                    "cannot exceed 64 characters."
+                )
+
+            if not category_id.isdigit():
+                raise ValueError("Select a valid category.")
+
+            category_id = int(category_id)
+
+            menu_price = None
+
+            if price_text:
+                menu_price = Decimal(price_text)
+
+                if (
+                    not menu_price.is_finite()
+                    or menu_price < 0
+                    or menu_price > Decimal("99999999.99")
+                    or menu_price.as_tuple().exponent < -2
+                ):
+                    raise ValueError(
+                        "Enter a valid non-negative price "
+                        "with at most two decimal places."
+                    )
+
+            menu_data = {
+                "menuID": menu_id,
+                "recipeID": recipe_id,
+                "categoryID": category_id,
+                "menuName": menu_name,
+                "menuPrice": menu_price,
+                "servingSize": serving_size or None,
+                "allergyInfo": allergy_info or None,
+            }
+
+            if action == "add":
+                menu.add(**menu_data)
+                messages.success(
+                    request,
+                    "Menu item added successfully."
+                )
+
+            elif action == "update":
+                menu.change(**menu_data)
+                messages.success(
+                    request,
+                    "Menu item updated successfully."
+                )
+
+        except InvalidOperation:
+            messages.error(request, "Enter a valid price.")
+
+        except ValueError as error:
+            messages.error(request, str(error))
+
+        except DatabaseError:
+            messages.error(
+                request,
+                "Unable to save the menu item. Please try again."
+            )
+
+        return redirect("menu_list")
+
+    context = {
+        "menu_records": menu.display(),
+        "categories": MenuCategory.objects.all().order_by("category"),
+        "recipes": Recipe.objects.exclude(
+            recipeName__isnull=True
+        ).exclude(recipeName="").order_by("recipeName"),
+    }
+
+    return render(request, "menu.html", context)
