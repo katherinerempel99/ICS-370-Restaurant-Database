@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}Administrator Dashboard{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-banner">
+
+    <p class="hero-label">Administration Portal</p>
+
+    <h1>Administrator Dashboard</h1>
+
+    <p>
+        Welcome, {{ user.first_name|default:user.username }}.
+        Manage your restaurant operations from one central location.
+    </p>
+
+    <div class="d-flex flex-wrap gap-2">
+
+        <a href="{% url 'home' %}"
+        class="btn btn-outline-primary">
+            <i class="bi bi-globe me-1" aria-hidden="true"></i>
+            View Public Website
+        </a>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-outline-danger">
+                Sign Out
+            </button>
+        </form>
+
+    </div>
+
+</section>
+
+<h2 class="page-heading mb-4">Restaurant Operations</h2>
+
+<div class="row g-4">
+
+    <!-- Menu Management -->
+    <div class="col-md-6 col-lg-4">
+        <div class="management-card">
+
+            <div class="feature-icon">
+                <i class="bi bi-journal-text" aria-hidden="true"></i>
+            </div>
+
+            <h3>Menu Management</h3>
+
+            <p>
+                Add, update, remove, and view restaurant menu items.
+            </p>
+
+            <a href="{% url 'menu_list' %}"
+               class="btn btn-primary mt-auto">
+                Manage Menu
+            </a>
+
+        </div>
+    </div>
+
+    <!-- Recipes -->
+    <div class="col-md-6 col-lg-4">
+        <div class="management-card">
+
+            <div class="feature-icon">
+                <i class="bi bi-book" aria-hidden="true"></i>
+            </div>
+
+            <h3>Recipes</h3>
+
+            <p>
+                Access recipe details, ingredients,
+                and serving information.
+            </p>
+
+            <a href="{% url 'recipe' %}"
+               class="btn btn-primary mt-auto">
+                View Recipes
+            </a>
+
+        </div>
+    </div>
+
+    <!-- Inventory -->
+    <div class="col-md-6 col-lg-4">
+        <div class="management-card">
+
+            <div class="feature-icon">
+                <i class="bi bi-box-seam" aria-hidden="true"></i>
+            </div>
+
+            <h3>Inventory Management</h3>
+
+            <p>
+                Monitor stock quantities and manage
+                supplies across restaurant locations.
+            </p>
+
+            <a href="{% url 'inventory_list' %}"
+               class="btn btn-primary mt-auto">
+                Manage Inventory
+            </a>
+
+        </div>
+    </div>
+
+    <!-- Orders -->
+    <div class="col-md-6 col-lg-4">
+        <div class="management-card">
+
+            <div class="feature-icon">
+                <i class="bi bi-receipt" aria-hidden="true"></i>
+            </div>
+
+            <h3>Order Management</h3>
+
+            <p>
+                View and manage incoming customer orders.
+            </p>
+
+            <button class="btn btn-secondary mt-auto" disabled>
+                Coming Soon
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Inquiries -->
+    <div class="col-md-6 col-lg-4">
+        <div class="management-card">
+
+            <div class="feature-icon">
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+            </div>
+
+            <h3>Customer Inquiries</h3>
+
+            <p>
+                Review customer questions and requests.
+            </p>
+
+            <button class="btn btn-secondary mt-auto" disabled>
+                Pending Integration
+            </button>
+
+        </div>
+    </div>
+
+    <!-- User Accounts -->
+    <div class="col-md-6 col-lg-4">
+        <div class="management-card">
+
+            <div class="feature-icon">
+                <i class="bi bi-people" aria-hidden="true"></i>
+            </div>
+
+            <h3>User Accounts</h3>
+
+            <p>
+                Access system administration and
+                account management tools.
+            </p>
+
+            {% if user.is_superuser %}
+            <a href="{% url 'admin:index' %}"
+               class="btn btn-primary mt-auto">
+                System Administration
+            </a>
+            {% else %}
+            <button class="btn btn-secondary mt-auto" disabled>
+                Superuser Access Required
+            </button>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -4,7 +4,7 @@ from django.db import connection, transaction
 from django.contrib import messages
 from django.shortcuts import redirect
 from django.views.decorators.http import require_POST
-from django.contrib.auth.decorators import user_passes_test
+from .decorators import staff_required
 import json
 from pathlib import Path
 
@@ -54,7 +54,7 @@ def remove_menu(menu_id):
 
     return True
 
-@user_passes_test(lambda user: user.is_authenticated and user.is_staff)
+@staff_required
 @require_POST
 def remove_menu_view(request, menu_id):
     """

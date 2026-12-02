@@ -13,6 +13,8 @@ from django.core.exceptions import PermissionDenied
 
 from pathlib import Path
 
+from .decorators import staff_required
+
 
 # Home page
 def home(request):
@@ -20,6 +22,7 @@ def home(request):
 
 
 # Recipe details page
+@staff_required
 def recipe_detail(request):
     json_path = Path(__file__).resolve().parent / "Recipes.json"
 
@@ -33,6 +36,7 @@ def recipe_detail(request):
 
 
 # Inventory Management page
+@staff_required
 def inventory_list(request):
 
     # Handle Add Inventory form submissions

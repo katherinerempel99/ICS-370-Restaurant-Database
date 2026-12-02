@@ -8,6 +8,8 @@ from django.test import RequestFactory, SimpleTestCase
 
 from .views import inventory_list
 
+from django.contrib.auth.models import User
+
 
 class InventoryValidationTests(SimpleTestCase):
 
@@ -38,7 +40,14 @@ class InventoryValidationTests(SimpleTestCase):
         request.session = {}
         request._messages = FallbackStorage(request)
 
+        request.user = User(
+            username="test_staff",
+            is_staff=True,
+            is_active=True
+        )
+
         response = inventory_list(request)
+
 
         # Invalid quantities should redirect to Inventory Management.
         self.assertEqual(response.status_code, 302)
@@ -71,6 +80,12 @@ class InventoryValidationTests(SimpleTestCase):
         request.session = {}
         request._messages = FallbackStorage(request)
 
+        request.user = User(
+            username="test_staff",
+            is_staff=True,
+            is_active=True
+        )
+
         response = inventory_list(request)
 
         self.assertEqual(response.status_code, 302)
@@ -99,6 +114,12 @@ class InventoryValidationTests(SimpleTestCase):
         request.session = {}
         request._messages = FallbackStorage(request)
 
+        request.user = User(
+            username="test_staff",
+            is_staff=True,
+            is_active=True
+        )
+
         response = inventory_list(request)
 
         self.assertEqual(response.status_code, 302)
@@ -126,6 +147,12 @@ class InventoryValidationTests(SimpleTestCase):
 
         request.session = {}
         request._messages = FallbackStorage(request)
+
+        request.user = User(
+            username="test_staff",
+            is_staff=True,
+            is_active=True
+        )
 
         response = inventory_list(request)
 
@@ -159,6 +186,12 @@ class InventoryValidationTests(SimpleTestCase):
 
         request.session = {}
         request._messages = FallbackStorage(request)
+
+        request.user = User(
+            username="test_staff",
+            is_staff=True,
+            is_active=True
+        )
 
         response = inventory_list(request)
 

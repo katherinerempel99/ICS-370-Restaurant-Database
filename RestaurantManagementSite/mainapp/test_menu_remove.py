@@ -2,16 +2,17 @@
 from unittest import TestCase
 from unittest.mock import MagicMock, patch
 
+from django.core.exceptions import PermissionDenied
 from django.db import DatabaseError
 from django.http import HttpResponse
 from django.test import RequestFactory
 
-from .MenuRemove import remove_menu, remove_menu_view
+from .MenuRemove import remove_menu, remove_menu_view, remove_recipe
+
 import json
 import tempfile
 from pathlib import Path
 
-from .MenuRemove import remove_recipe
 
 class MenuRemoveTests(TestCase):
     """Tests for the Menu removal database logic."""
@@ -129,27 +130,22 @@ class MenuRemoveViewTests(TestCase):
         self.assertEqual(response.status_code, 405)
         mock_remove.assert_not_called()
 
-    @patch("mainapp.MenuRemove.redirect")
     @patch("mainapp.MenuRemove.remove_menu")
-    def test_non_staff_user_cannot_remove(
-        self, mock_remove, mock_redirect
-    ):
+    def test_non_staff_user_cannot_remove(self, mock_remove):
         request = self.factory.post("/menu/remove/M101/")
 
         request.user = MagicMock()
         request.user.is_authenticated = True
         request.user.is_staff = False
 
-        response = remove_menu_view(request, "M101")
+        # Authenticated customers must receive a 403 Forbidden.
+        with self.assertRaises(PermissionDenied):
+            remove_menu_view(request, "M101")
 
-        self.assertEqual(response.status_code, 302)
         mock_remove.assert_not_called()
 
-    @patch("mainapp.MenuRemove.redirect")
     @patch("mainapp.MenuRemove.remove_menu")
-    def test_unauthenticated_user_cannot_remove(
-        self, mock_remove, mock_redirect
-    ):
+    def test_unauthenticated_user_cannot_remove(self, mock_remove):
         request = self.factory.post("/menu/remove/M101/")
 
         request.user = MagicMock()
@@ -158,8 +154,11 @@ class MenuRemoveViewTests(TestCase):
 
         response = remove_menu_view(request, "M101")
 
+        # Guests must be redirected to the login page.
         self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, "/login/")
         mock_remove.assert_not_called()
+
 
 class MenuRemoveJSONTests(TestCase):
     """Tests for removing recipes from JSON."""
@@ -197,7 +196,8 @@ class MenuRemoveJSONTests(TestCase):
 
             data = {
                 "recipe": [
-                    {"id": "R101", "name": "Chicken Alfredo"}
+                    {"id": "R101", "name": "Chicken Alfredo"},
+                    {"id": "R102", "name": "Beef Tacos"}
                 ]
             }
 
@@ -214,4 +214,4 @@ class MenuRemoveJSONTests(TestCase):
                 file_path.read_text(encoding="utf-8")
             )
 
-            self.assertEqual(len(updated["recipe"]), 1)
+            self.assertEqual(len(updated["recipe"]), 2)
