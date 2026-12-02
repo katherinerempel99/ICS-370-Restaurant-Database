@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% block title %} Recipe {% endblock %}
 {% block content %}
-<h1>Recipe page</h1>
-<ul>
+<ul style="background: linear-gradient(to bottom right, #ffefb5d8, #f2cd3cd8, #e7ca56, #fefdf8d8); color: rgb(147, 2, 2);  width: 99vw; margin-left: calc(-50vw + 50%); margin-top: -1.5rem; margin-bottom: -1.5rem; height: 100%; font-family: 'Georgia', serif; ">
+    <br>
+    <h1 style="color:rgb(145, 2, 2); margin-left: calc(+10vw); font-family: 'Georgia', serif;">Recipe page</h1> <br>
     {% for recipe in recipes %}
-    <li>
+    <ul style=" margin-left: calc(+3vw) ">
         <strong>{{ recipe.name }}</strong> ({{ recipe.category }})
         <br>
         Serves {{ recipe.servings }} · ${{ recipe.price }}
@@ -18,16 +19,16 @@
             {% endfor %}
         </ul>
         <strong>Instructions:</strong>
-        {{ recipe.instructions|linebreaks}}
+        <ul style="width: 70vw;">{{ recipe.instructions|linebreaks}}</ul>
 
         <strong>Nutrition facts:</strong>
         {% for key, value in recipe.items %}
         {% if key == "nutrition facts" %}
-        <p>{{value}}</p>
+        <ul style="width: 70vw;">{{value}}</ul>
         {% endif %}
         {% endfor %}
 
-    </li>
+    </ul>
     {% endfor %}
 </ul>
 {% endblock %}
