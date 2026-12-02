@@ -133,7 +133,7 @@ class InventoryValidationTests(SimpleTestCase):
         self.assertEqual(response.url, "/inventory/")
 
         # The invalid item should be rejected before checking the store.
-        mock_item_filter.assert_called_once_with(itemid="INVALID")
+        mock_item_filter.assert_called_once_with(itemID="INVALID")
         mock_store_filter.assert_not_called()
 
 
@@ -165,5 +165,5 @@ class InventoryValidationTests(SimpleTestCase):
         self.assertEqual(response.status_code, 302)
         self.assertEqual(response.url, "/inventory/")
 
-        mock_item_filter.assert_called_once_with(itemid="I102")
-        mock_store_filter.assert_called_once_with(storeid="INVALID")
+        mock_item_filter.assert_called_once_with(itemID="I102")
+        mock_store_filter.assert_called_once_with(storeID="INVALID")
