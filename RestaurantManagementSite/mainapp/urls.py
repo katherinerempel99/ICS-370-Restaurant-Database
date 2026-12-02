@@ -12,4 +12,5 @@ urlpatterns = [
         remove_menu_view,
         name="menu_remove"
     ),
+    path("StoreInfo/", views.StoreInfo, name="StoreInfo"),
 ]
