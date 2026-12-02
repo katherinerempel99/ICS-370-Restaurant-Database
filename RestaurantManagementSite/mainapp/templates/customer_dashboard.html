@@ -1,165 +1,62 @@
+
 {% extends "base.html" %}
 
-{% block title %}My Account | Restaurant{% endblock %}
+{% block title %}Customer Dashboard{% endblock %}
 
 {% block content %}
 
+<!-- Welcome Section -->
 <section class="dashboard-banner">
-    <p class="hero-label">My Account</p>
-
-    <h1>
-        Welcome back, {{ user.first_name|default:user.username }}!
-    </h1>
-
-    <p class="mb-0">
-        We're happy to have you here.
-        What would you like to enjoy today?
-    </p>
+    <h1>My Account</h1>
+    <p class="mb-0">Welcome, {{ user.username }}!</p>
 </section>
 
-<div class="row g-4 mb-4">
+<div class="row g-3">
 
-    <!-- Browse Menu -->
-    <div class="col-md-4">
-        <div class="feature-card d-flex flex-column align-items-center">
+    <!-- Account Information -->
+    <div class="col-md-6">
+        <div class="management-card">
 
-            <div class="feature-icon">
-                <i class="bi bi-journal-text" aria-hidden="true"></i>
-            </div>
-
-            <h3>Browse Menu</h3>
+            <h3>Account Information</h3>
 
             <p>
-                Discover our dishes and find your next favorite meal.
+                <strong>Username:</strong>
+                {{ user.username }}
             </p>
 
-            <a href="{% url 'menu_list' %}"
-               class="btn btn-outline-brand mt-auto">
-                Explore Menu
-            </a>
+            <p>
+                <strong>Email:</strong>
+                {{ user.email|default:"Not provided" }}
+            </p>
+
+            <p>
+                <strong>Account Type:</strong>
+                Customer
+            </p>
+
+            <p>
+                <strong>Member Since:</strong>
+                {{ user.date_joined|date:"F j, Y" }}
+            </p>
 
         </div>
     </div>
 
-    <!-- My Orders -->
-    <div class="col-md-4">
-        <div class="feature-card d-flex flex-column align-items-center">
+    <!-- Restaurant Menu -->
+    <div class="col-md-6">
+        <div class="management-card">
 
-            <div class="feature-icon">
-                <i class="bi bi-bag" aria-hidden="true"></i>
-            </div>
+            <h3>Our Menu</h3>
 
-            <h3>My Orders</h3>
+            <p>Browse our restaurant menu and available dishes.</p>
 
-            <p>
-                View and manage your restaurant orders.
-            </p>
-
-            <a href="#recent-orders"
-               class="btn btn-outline-brand mt-auto">
-                View Orders
-            </a>
-
-        </div>
-    </div>
-
-    <!-- My Profile -->
-    <div class="col-md-4">
-        <div class="feature-card d-flex flex-column align-items-center">
-
-            <div class="feature-icon">
-                <i class="bi bi-person-circle" aria-hidden="true"></i>
-            </div>
-
-            <h3>My Profile</h3>
-
-            <p>
-                View your personal account information.
-            </p>
-
-            <a href="#my-profile"
-               class="btn btn-outline-brand mt-auto">
-                View Profile
+            <a href="{% url 'menu_list' %}" class="btn btn-primary">
+                View Menu
             </a>
 
         </div>
     </div>
 
 </div>
-
-<!-- Orders Section -->
-<section class="card shadow-sm mb-4" id="recent-orders">
-
-    <div class="card-body p-4">
-
-        <h2 class="page-heading h4">Recent Orders</h2>
-
-        <div class="empty-state">
-
-            <i class="bi bi-receipt" aria-hidden="true"></i>
-
-            <h3 class="h5">Online ordering is coming soon</h3>
-
-            <p class="text-muted">
-                Order history will be available when online
-                ordering is implemented.
-            </p>
-
-            <a href="{% url 'menu_list' %}"
-               class="btn btn-primary">
-                Explore Our Menu
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- Account Information -->
-<section class="card shadow-sm" id="my-profile">
-
-    <div class="card-body p-4">
-
-        <h2 class="page-heading h4 mb-4">
-            Account Information
-        </h2>
-
-        <dl class="row mb-0">
-
-            <dt class="col-sm-4">Username</dt>
-            <dd class="col-sm-8">{{ user.username }}</dd>
-
-            <dt class="col-sm-4">Email</dt>
-            <dd class="col-sm-8">
-                {{ user.email|default:"Not provided" }}
-            </dd>
-
-            <dt class="col-sm-4">Account Type</dt>
-            <dd class="col-sm-8">Customer</dd>
-
-            <dt class="col-sm-4">Member Since</dt>
-            <dd class="col-sm-8">
-                {{ user.date_joined|date:"F Y" }}
-            </dd>
-
-        </dl>
-
-        <hr>
-
-        <form method="POST" action="{% url 'logout' %}">
-            {% csrf_token %}
-
-            <button type="submit"
-                    class="btn btn-outline-brand">
-                <i class="bi bi-box-arrow-right me-1"
-                   aria-hidden="true"></i>
-                Sign Out
-            </button>
-        </form>
-
-    </div>
-
-</section>
 
 {% endblock %}

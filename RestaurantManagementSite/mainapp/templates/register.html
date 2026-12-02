@@ -1,126 +1,62 @@
+
 {% extends "base.html" %}
 
-{% block title %}Create Account | Restaurant{% endblock %}
+{% block title %}Register{% endblock %}
 
 {% block content %}
 
 <div class="auth-wrapper">
     <div class="auth-card">
 
-        <div class="text-center mb-4">
-
-            <div class="feature-icon">
-                <i class="bi bi-person-plus"
-                   aria-hidden="true"></i>
-            </div>
-
-            <h1 class="auth-heading">
-                Create an Account
-            </h1>
-
-            <p class="text-muted">
-                Join us and enjoy a personalized experience.
-            </p>
-
-        </div>
-
-        {% if form.errors %}
-        <div class="alert alert-danger" role="alert">
-            {% for error in form.non_field_errors %}
-                <p class="mb-1">{{ error }}</p>
-            {% endfor %}
-
-            {% for field in form %}
-                {% for error in field.errors %}
-                    <p class="mb-1">{{ error }}</p>
-                {% endfor %}
-            {% endfor %}
-        </div>
-        {% endif %}
+        <h1 class="auth-heading text-center mb-4">
+            Create Account
+        </h1>
 
         <form method="POST">
             {% csrf_token %}
 
-            <div class="mb-3">
-                <label for="id_username" class="form-label">
-                    Username
-                </label>
-
-                <input type="text"
-                       name="username"
-                       id="id_username"
-                       class="form-control"
-                       value="{{ form.username.value|default_if_none:'' }}"
-                       placeholder="Choose a username"
-                       autocomplete="username"
-                       maxlength="150"
-                       required>
-
-                <small class="text-muted">
-                    Choose a unique username for your account.
-                </small>
-            </div>
-
-            <div class="mb-3">
-                <label for="id_password1" class="form-label">
-                    Password
-                </label>
-
-                <input type="password"
-                       name="password1"
-                       id="id_password1"
-                       class="form-control"
-                       placeholder="Create a password"
-                       autocomplete="new-password"
-                       required>
-
-                <div class="form-text">
-                    {{ form.password1.help_text|safe }}
+            {% for error in form.non_field_errors %}
+                <div class="alert alert-danger" role="alert">
+                    {{ error }}
                 </div>
-            </div>
+            {% endfor %}
 
-            <div class="mb-4">
-                <label for="id_password2" class="form-label">
-                    Confirm Password
-                </label>
+            {% for field in form %}
 
-                <input type="password"
-                       name="password2"
-                       id="id_password2"
-                       class="form-control"
-                       placeholder="Confirm your password"
-                       autocomplete="new-password"
-                       required>
-            </div>
+                <div class="mb-3">
 
-            <button type="submit"
-                    class="btn btn-primary w-100 py-2">
+                    <label for="{{ field.id_for_label }}" class="form-label">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <div class="form-text">
+                            {{ field.help_text }}
+                        </div>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <div class="text-danger small" role="alert">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary w-100">
                 Create Account
             </button>
 
         </form>
 
-        <hr class="my-4">
-
-        <div class="text-center">
-
-            <p class="text-muted mb-2">
-                Already have an account?
-            </p>
-
-            <a href="{% url 'login' %}"
-               class="btn btn-outline-brand w-100">
-                Sign In
-            </a>
-
-            <a href="{% url 'home' %}"
-               class="d-block mt-4">
-                <i class="bi bi-arrow-left me-1"
-                   aria-hidden="true"></i>
-                Back to Home
-            </a>
-
-        </div>
+        <p class="text-center mt-4 mb-0">
+            Already have an account?
+            <a href="{% url 'login' %}">Sign In</a>
+        </p>
 
     </div>
 </div>
