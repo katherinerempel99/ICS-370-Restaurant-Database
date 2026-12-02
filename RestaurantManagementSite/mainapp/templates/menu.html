@@ -4,7 +4,7 @@
 
 {% block content %}
 
-<h1 class="mb-4">Menu Management</h1>
+<h1 class="mb-4" style="font-family: 'Georgia', serif;">Menu Management</h1>
 
 <!-- Success and error messages -->
 {% for message in messages %}
@@ -19,7 +19,7 @@
 {% if user.is_authenticated and user.is_staff %}
 
 <!-- Add and Edit Menu Form -->
-<div class="card shadow-sm mb-4">
+<div class="card shadow-sm mb-4" style="font-family: 'Georgia', serif;">
     <div class="card-header bg-dark text-white">
         <h5 class="mb-0" id="formTitle">Add Menu Item</h5>
     </div>
@@ -136,7 +136,7 @@
 {% endif %}
 
 <!-- Menu Records -->
-<div class="card shadow-sm">
+<div class="card shadow-sm" style="font-family: 'Georgia', serif;">
 
     <div class="card-header bg-dark text-white">
         <h5 class="mb-0">Current Menu</h5>
