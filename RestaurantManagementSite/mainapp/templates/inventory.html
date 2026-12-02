@@ -40,7 +40,7 @@ Inventory Management
                 <select name="storeID" id="storeID" class="form-select" required>
                     <option value="">Choose a store</option>
                     {% for Store in stores %}
-                    <option value="{{ store.storeID }}">
+                    <option value="{{ Store.storeID }}">
                         {{ Store.address }} ({{ Store.storeID }})
                     </option>
                     {% endfor %}
