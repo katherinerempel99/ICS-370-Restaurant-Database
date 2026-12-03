@@ -50,21 +50,33 @@
             "nutrition facts": "1 serving: 714 calories, 45g fat (27g saturated fat), 190mg cholesterol, 1011mg sodium, 35g carbohydrate (5g sugars, 1g fiber), 42g protein."          
         },
         {
-            "id": "",
-            "name": "",
-            "category": "",
-            "servings": 0,
-            "price": 0.00,
-            "source": "",
+            "id": "R103",
+            "name": "Spaghetti & Meatballs",
+            "category": "Dinner",
+            "servings": 4,
+            "price": 17.24,
+            "source": "https://itsonly.recipes/view/spaghetti-and-meatballs:-timeless-tradition",
             "ingredients": [
-                {"":""},
-                {"":""},
-                {"":""},
-                {"":""},
-                {"":""}
+                {"Ground Beef":"1 Pound"},
+                {"Ground Pork":"1/2 Pound"},
+                {"Bread Crumbs":"1 Cup"},
+                {"Grated Parmesan Cheese":"1/4 cup"},
+                {"Large Eggs":"2"},
+                {"Cloved Garlic, Minced":"2"},
+                {"Chopped Fresh Parsely":"1 Tablespoon"},
+                {"Salt":"1 Teaspoon"},
+                {"Olive Oil":"2 Tablespoon"},
+                {"28oz Can Crushed Tomato":"1"},
+                {"6oz Can Tomato Paste":"1"},
+                {"Dried Oregano":"1 Teaspoon"},
+                {"Dried Basil":"1 Teaspoon"},
+                {"RedPepper Flakes":"1/2 Teaspoon"},
+                {"Spaghetti":"1 Pound"},
+                {"Salt For Pasta Water":"1"},
+                {"Grated Parmesan Cheese":"1"}
             ],
-            "instructions": "",
-            "nutrition facts": ""          
+            "instructions": "1. In a large bowl, combine ground beef, ground pork, breadcrumbs, Parmesan, eggs, garlic, parsley, salt, and pepper. Mix until well combined. \n2. Shape the mixture into 1 1/2-inch meatballs. \n3. In a large skillet, heat olive oil over medium heat. Add meatballs and cook until browned on all sides, about 8 minutes. Remove meatballs and set aside. \n4. In the same skillet, add crushed tomatoes, tomato paste, oregano, basil, and red pepper flakes. Bring to a simmer. \n5. Return meatballs to the skillet, cover, and simmer for 20 minutes, stirring occasionally. \n6. Meanwhile, bring a large pot of salted water to a boil. Cook spaghetti according to package instructions until al dente. Drain and set aside. \n7. Serve meatballs and sauce over spaghetti, garnished with grated Parmesan cheese.",
+            "nutrition facts": "1 Serving is about 850 calories."          
         },
         {
             "id": "",
