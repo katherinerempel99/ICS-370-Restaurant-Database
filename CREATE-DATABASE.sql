@@ -130,7 +130,7 @@ CREATE table Inquiry(
 
 CREATE table InquiryDescription(
     inquiryID varchar(8) NOT NULL,
-    phoneNumber int NOT NULL,
+    phoneNumber VARCHAR(20) NOT NULL,
     firstName varchar(30) NOT NULL,
     lastName varchar(30) NOT NULL,
     IEmail varchar(50) NOT NULL,
