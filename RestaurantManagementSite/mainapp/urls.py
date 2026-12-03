@@ -10,6 +10,7 @@ urlpatterns = [
     path("inventory/", views.inventory_list, name="inventory_list"),
     path("menu/", views.menu_list, name="menu_list"),
     path("menu/remove/<str:menu_id>/", remove_menu_view, name="menu_remove"),
+    path("StoreInfo/", views.StoreInfo, name="StoreInfo"),
 
     # Authentication
     path("login/", AccountViews.login_view, name="login"),
