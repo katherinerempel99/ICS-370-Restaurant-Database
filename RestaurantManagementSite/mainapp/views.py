@@ -390,3 +390,7 @@ def menu_list(request):
     }
 
     return render(request, "menu.html", context)
+
+def StoreInfo(request):
+    store_items = Store.objects.all() 
+    return render(request, "StoreInfo.html",{'stores': store_items})
