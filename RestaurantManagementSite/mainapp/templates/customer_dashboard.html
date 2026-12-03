@@ -1,0 +1,62 @@
+
+{% extends "base.html" %}
+
+{% block title %}Customer Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- Welcome Section -->
+<section class="dashboard-banner">
+    <h1>My Account</h1>
+    <p class="mb-0">Welcome, {{ user.username }}!</p>
+</section>
+
+<div class="row g-3">
+
+    <!-- Account Information -->
+    <div class="col-md-6">
+        <div class="management-card">
+
+            <h3>Account Information</h3>
+
+            <p>
+                <strong>Username:</strong>
+                {{ user.username }}
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                {{ user.email|default:"Not provided" }}
+            </p>
+
+            <p>
+                <strong>Account Type:</strong>
+                Customer
+            </p>
+
+            <p>
+                <strong>Member Since:</strong>
+                {{ user.date_joined|date:"F j, Y" }}
+            </p>
+
+        </div>
+    </div>
+
+    <!-- Restaurant Menu -->
+    <div class="col-md-6">
+        <div class="management-card">
+
+            <h3>Our Menu</h3>
+
+            <p>Browse our restaurant menu and available dishes.</p>
+
+            <a href="{% url 'menu_list' %}" class="btn btn-primary">
+                View Menu
+            </a>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

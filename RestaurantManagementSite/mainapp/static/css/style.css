@@ -1,0 +1,130 @@
+
+/* Website Colors */
+:root {
+    --primary: #801f29;
+    --primary-dark: #5c141c;
+    --gold: #d4a853;
+    --cream: #fff8ee;
+    --white: #ffffff;
+    --dark: #292323;
+}
+
+/* General Layout */
+body {
+    background-color: var(--cream);
+    color: var(--dark);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    color: var(--primary);
+}
+
+/* Navigation and Footer */
+.site-navbar,
+.site-footer {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 15px;
+}
+
+.site-navbar {
+    border-bottom: 3px solid var(--gold);
+}
+
+.site-navbar .nav-link {
+    color: var(--white);
+}
+
+.site-navbar .nav-link:hover {
+    color: var(--gold);
+}
+
+.site-footer {
+    border-top: 3px solid var(--gold);
+}
+
+/* Buttons */
+.btn-primary {
+    --bs-btn-bg: var(--primary);
+    --bs-btn-border-color: var(--primary);
+    --bs-btn-hover-bg: var(--primary-dark);
+    --bs-btn-hover-border-color: var(--primary-dark);
+    --bs-btn-active-bg: var(--primary-dark);
+    --bs-btn-active-border-color: var(--primary-dark);
+}
+
+.btn-gold {
+    background-color: var(--gold);
+    color: var(--dark);
+}
+
+.btn-gold:hover {
+    background-color: #e0ba70;
+    color: var(--dark);
+}
+
+/* Homepage and Dashboard */
+.hero-section,
+.dashboard-banner {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 30px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.section-heading,
+.page-heading,
+.auth-heading,
+.management-card h3 {
+    color: var(--primary);
+}
+
+/* Cards */
+.management-card,
+.auth-card {
+    background-color: var(--white);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 25px;
+}
+
+.management-card {
+    height: 100%;
+}
+
+/* Login and Registration */
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 30px 0;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    border-top: 4px solid var(--gold);
+}
+
+.auth-card input {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Accessibility */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}

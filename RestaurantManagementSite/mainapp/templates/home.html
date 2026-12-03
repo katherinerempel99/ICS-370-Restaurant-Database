@@ -1,51 +1,35 @@
-{% extends "base.html" %} {% block title %} Home Page {% endblock %}
+
+{% extends "base.html" %}
+
+{% block title %}Home | Restaurant Management{% endblock %}
+
 {% block content %}
-<head>
-  <title>Restaurant Management</title>
-  <style>
-    /* Hero section (Big colored part) */
-    .hero {
-    /* I believe this should cover the entire screen with the color of your choice*/
-      width: 100vw;
-      margin-left: calc(-50vw + 50%);
-      margin-top: -1.5rem;
-      margin-bottom: -1.5rem;
-      height: 100vh;
 
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      color: #fff;
-      background: linear-gradient(to bottom right, #ffefb1, #fed633d8, #fbd53dd8, #fff5ce ); color: rgb(188, 1, 1)
-    }
+<!-- Welcome Section -->
+<section class="hero-section text-center">
 
-    .hero h1{
-      font-family: 'Georgia', serif;
-      font-size: clamp(2.5rem, 6vw, 5rem);
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 15px;
-      text-shadow: 2px 2px 8px rgba(254, 254, 254, 0.6);
-    }
+    <h1>Welcome to Our Restaurant</h1>
 
-    /* Button (the View Our Menu part) */
-    .btn {
-      padding: 16px 45px;
-      font-size: 1.1rem;
-      font-family: 'Georgia', serif;
-      color: #fff;
-      background-color: #b8860b;
-      border: 2px solid #ebb429;
-    }
+    <p class="mt-3">
+        Explore our menu and learn more about our restaurant.
+    </p>
 
-  </style>
-</head>
+    <a href="{% url 'menu_list' %}" class="btn mt-2" style="background: linear-gradient(to bottom right, #ffd83ed8, #ffdf5f, #fcd950d8, #ffea94 );">
+        View Our Menu
+    </a>
 
-  <section class="hero">
-    <h1>Resturant <br> Management</h1>
-    <br>
-    <a href="menu/" class="btn">View Our Menu</a>
-  </section>
+</section>
+
+<!-- About Section -->
+<section class="text-center py-4">
+
+    <h2 class="section-heading">About Us</h2>
+
+    <p>
+        Welcome to our restaurant management website.
+        Browse our menu and discover what we have to offer.
+    </p>
+
+</section>
+
 {% endblock %}

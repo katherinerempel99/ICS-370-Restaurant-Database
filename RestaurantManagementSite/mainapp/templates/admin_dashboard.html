@@ -1,0 +1,71 @@
+
+{% extends "base.html" %}
+
+{% block title %}Administrator Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- Welcome Section -->
+<section class="dashboard-banner">
+    <h1>Administrator Dashboard</h1>
+    <p class="mb-0">Welcome, {{ user.username }}!</p>
+</section>
+
+<!-- Management Features -->
+<h2 class="page-heading">Restaurant Operations</h2>
+
+<div class="row g-3">
+
+    <!-- Menu -->
+    <div class="col-md-4">
+        <div class="management-card">
+            <h3>Menu Management</h3>
+            <p>View, add, edit, and remove menu items.</p>
+
+            <a href="{% url 'menu_list' %}" class="btn btn-primary">
+                Manage Menu
+            </a>
+        </div>
+    </div>
+
+    <!-- Recipes -->
+    <div class="col-md-4">
+        <div class="management-card">
+            <h3>Recipes</h3>
+            <p>View restaurant recipes and recipe information.</p>
+
+            <a href="{% url 'recipe' %}" class="btn btn-primary">
+                View Recipes
+            </a>
+        </div>
+    </div>
+
+    <!-- Inventory -->
+    <div class="col-md-4">
+        <div class="management-card">
+            <h3>Inventory</h3>
+            <p>View and manage restaurant inventory.</p>
+
+            <a href="{% url 'inventory_list' %}" class="btn btn-primary">
+                Manage Inventory
+            </a>
+        </div>
+    </div>
+
+    <!-- User Accounts -->
+    {% if user.is_superuser %}
+    <div class="col-md-4">
+        <div class="management-card">
+            <h3>User Accounts</h3>
+            <p>Manage user accounts and permissions.</p>
+
+            <a href="{% url 'admin:index' %}" class="btn btn-primary">
+                Manage Users
+            </a>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}
