@@ -21,4 +21,8 @@ urlpatterns = [
     path("account/", AccountViews.account_redirect, name="account"),
     path("account/customer/", AccountViews.customer_dashboard, name="customer_dashboard"),
     path("account/admin/", AccountViews.admin_dashboard, name="admin_dashboard"),
+
+    # Customer inquiries
+    path("inquiry/", views.customer_inquiry, name="customer_inquiry"),
+    path("inquiries/manage/", views.staff_inquiries, name="staff_inquiries"),
 ]

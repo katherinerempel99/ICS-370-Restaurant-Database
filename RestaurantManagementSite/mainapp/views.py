@@ -1,19 +1,17 @@
-
 from decimal import Decimal, InvalidOperation
+from pathlib import Path
 import json
 
 from django.contrib import messages
-from django.db import connection, transaction
+from django.db import connection, transaction, DatabaseError
 from django.shortcuts import render, redirect
+from django.core.exceptions import PermissionDenied
 
 from .models import Item, Store, MenuCategory, Recipe
 from .MenuInterface import MenuInterface
-from django.db import DatabaseError
-from django.core.exceptions import PermissionDenied
-
-from pathlib import Path
-
 from .decorators import staff_required
+from .InquiryHandler import InquiryHandler
+from .InquiryForms import InquiryForm
 
 
 # Home page
@@ -39,7 +37,6 @@ def recipe_detail(request):
 @staff_required
 def inventory_list(request):
 
-    # Handle Add Inventory form submissions
     if request.method == "POST":
 
         # Handle Delete Inventory submissions
@@ -50,7 +47,7 @@ def inventory_list(request):
             try:
                 with transaction.atomic():
                     with connection.cursor() as cursor:
-                        # Lock matching records while checking for duplicates.
+
                         cursor.execute(
                             """
                             SELECT COUNT(*)
@@ -89,7 +86,6 @@ def inventory_list(request):
                 )
 
             return redirect("inventory_list")
-
 
         item_id = request.POST.get("itemID", "").strip()
         store_id = request.POST.get("storeID", "").strip()
@@ -140,6 +136,7 @@ def inventory_list(request):
             try:
                 with transaction.atomic():
                     with connection.cursor() as cursor:
+
                         cursor.execute(
                             """
                             SELECT COUNT(*)
@@ -157,6 +154,7 @@ def inventory_list(request):
                                 "Inventory update canceled: expected exactly one matching record."
                             )
                             return redirect("inventory_list")
+
                         cursor.execute(
                             """
                             UPDATE Inventory
@@ -173,11 +171,13 @@ def inventory_list(request):
                         request,
                         "Inventory quantity updated successfully."
                     )
+
                 elif updated_count == 0:
                     messages.error(
                         request,
                         "Inventory record not found."
                     )
+
                 else:
                     messages.error(
                         request,
@@ -196,11 +196,9 @@ def inventory_list(request):
         # Check for duplicates and insert inventory
         try:
             with transaction.atomic():
-
                 with connection.cursor() as cursor:
 
-                    # Lock the table during the duplicate check
-                    # and insert to prevent concurrent duplicates.
+                    # Prevent concurrent duplicate records
                     cursor.execute(
                         """
                         SELECT COUNT(*)
@@ -220,7 +218,6 @@ def inventory_list(request):
                         )
                         return redirect("inventory_list")
 
-                    # Insert the new inventory record
                     cursor.execute(
                         """
                         INSERT INTO Inventory
@@ -282,7 +279,8 @@ def inventory_list(request):
 
     return render(request, "inventory.html", context)
 
-    # Menu Management page
+
+# Menu Management page
 def menu_list(request):
     menu = MenuInterface()
 
@@ -355,6 +353,7 @@ def menu_list(request):
 
             if action == "add":
                 menu.add(**menu_data)
+
                 messages.success(
                     request,
                     "Menu item added successfully."
@@ -362,6 +361,7 @@ def menu_list(request):
 
             elif action == "update":
                 menu.change(**menu_data)
+
                 messages.success(
                     request,
                     "Menu item updated successfully."
@@ -391,6 +391,118 @@ def menu_list(request):
 
     return render(request, "menu.html", context)
 
+
+# Store Information page
 def StoreInfo(request):
-    store_items = Store.objects.all() 
-    return render(request, "StoreInfo.html",{'stores': store_items})
+    stores = Store.objects.all()
+
+    return render(
+        request,
+        "StoreInfo.html",
+        {"stores": stores}
+    )
+
+
+# Customer Inquiry page
+def customer_inquiry(request):
+
+    form = InquiryForm(
+        request.POST if request.method == "POST" else None
+    )
+
+    if request.method == "POST" and form.is_valid():
+
+        data = form.cleaned_data
+        handler = InquiryHandler()
+
+        try:
+            handler.addInquiry(
+                storeID=data["store"].storeID,
+                firstName=data["firstName"],
+                lastName=data["lastName"],
+                phoneNumber=data["phoneNumber"],
+                email=data["email"],
+                description=data["description"],
+                inquiryDate=data["inquiryDate"],
+                inquiryTime=data["inquiryTime"]
+            )
+
+            messages.success(
+                request,
+                "Your inquiry was submitted successfully."
+            )
+
+            return redirect("customer_inquiry")
+
+        except DatabaseError:
+            messages.error(
+                request,
+                "Unable to submit your inquiry. Please try again."
+            )
+
+    return render(request, "inquiry.html", {"form": form})
+
+
+# Staff Inquiry Management page
+@staff_required
+def staff_inquiries(request):
+
+    handler = InquiryHandler()
+
+    if request.method == "POST":
+
+        inquiryID = request.POST.get("inquiryID", "").strip()
+        action = request.POST.get("action")
+
+        if not inquiryID or len(inquiryID) > 8:
+            messages.error(request, "Invalid inquiry ID.")
+            return redirect("staff_inquiries")
+
+        try:
+
+            # Accept inquiry and create an event
+            if action == "accept":
+
+                if handler.acceptInquiry(inquiryID):
+                    messages.success(
+                        request,
+                        "Inquiry accepted."
+                    )
+
+                else:
+                    messages.error(
+                        request,
+                        "Inquiry not found."
+                    )
+
+            # Reject and remove inquiry
+            elif action == "reject":
+
+                if handler.rejectInquiry(inquiryID):
+                    messages.success(
+                        request,
+                        "Inquiry rejected."
+                    )
+
+                else:
+                    messages.error(
+                        request,
+                        "Inquiry not found."
+                    )
+
+            else:
+                messages.error(request, "Invalid action.")
+
+        except (DatabaseError, RuntimeError):
+            messages.error(
+                request,
+                "Unable to process inquiry."
+            )
+
+        return redirect("staff_inquiries")
+
+    return render(
+        request,
+        "staff_inquiries.html",
+        {"inquiries": handler.manageInquiry()}
+    )
