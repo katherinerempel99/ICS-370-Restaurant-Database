@@ -46,10 +46,12 @@
                     <a class="nav-link" href="{% url 'home' %}">Home</a>
                     <a class="nav-link" href="{% url 'menu_list' %}">Menu</a>
                     <a class="nav-link" href="{% url 'StoreInfo' %}">Store Info</a>
+                    <a class="nav-link" href="{% url 'customer_inquiry' %}">Customer Inquiry</a>
 
                     {% if user.is_authenticated and user.is_staff %}
                         <a class="nav-link" href="{% url 'recipe' %}">Recipes</a>
                         <a class="nav-link" href="{% url 'inventory_list' %}">Inventory</a>
+                        <a class="nav-link" href="{% url 'staff_inquiries' %}">Manage Inquiries</a>
                     {% endif %}
 
                     {% if user.is_authenticated %}

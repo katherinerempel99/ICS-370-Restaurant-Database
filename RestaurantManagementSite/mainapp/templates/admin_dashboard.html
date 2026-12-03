@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}Administrator Dashboard{% endblock %}
@@ -48,6 +47,18 @@
 
             <a href="{% url 'inventory_list' %}" class="btn btn-primary">
                 Manage Inventory
+            </a>
+        </div>
+    </div>
+
+    <!-- Customer Inquiries -->
+    <div class="col-md-4">
+        <div class="management-card">
+            <h3>Customer Inquiries</h3>
+            <p>View, accept, and reject customer event inquiries.</p>
+
+            <a href="{% url 'staff_inquiries' %}" class="btn btn-primary">
+                Manage Inquiries
             </a>
         </div>
     </div>
