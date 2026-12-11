@@ -6,6 +6,7 @@ from django.contrib import messages
 from django.db import connection, transaction, DatabaseError
 from django.shortcuts import render, redirect
 from django.core.exceptions import PermissionDenied
+from django.contrib.auth.decorators import permission_required
 
 from .models import Item, Store, MenuCategory, Recipe
 from .MenuInterface import MenuInterface
@@ -286,10 +287,6 @@ def menu_list(request):
 
     if request.method == "POST":
 
-        # Only staff can modify menu records
-        if not request.user.is_authenticated or not request.user.is_staff:
-            raise PermissionDenied
-
         action = request.POST.get("action", "")
         menu_id = request.POST.get("menuID", "").strip()
         recipe_id = request.POST.get("recipeID", "").strip()
@@ -298,6 +295,18 @@ def menu_list(request):
         price_text = request.POST.get("menuPrice", "").strip()
         serving_size = request.POST.get("servingSize", "").strip()
         allergy_info = request.POST.get("allergyInfo", "").strip()
+
+        required_perm = {
+            "add": "mainapp.add_menu",
+            "update": "mainapp.change_menu",
+            "remove": "mainapp.remove_menu",
+            "view": "mainapp.view_menu"
+        }.get(action)
+
+        if not required_perm or not request.user.has_perm(required_perm):
+            raise PermissionDenied
+
+        menu_id = request.POST.get("menuID", "").strip()
 
         try:
             if action not in ("add", "update"):

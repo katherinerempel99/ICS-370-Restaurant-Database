@@ -161,7 +161,7 @@
                         <th>Serving Size</th>
                         <th>Allergy Information</th>
 
-                        {% if user.is_authenticated and user.is_staff %}
+                        {% if perms.mainapp.add_menu or perms.mainapp.change_menu %}
                         <th>Actions</th>
                         {% endif %}
                     </tr>
@@ -187,9 +187,10 @@
                         <td>{{ record.servingSize|default_if_none:"—" }}</td>
                         <td>{{ record.allergyInfo|default_if_none:"—" }}</td>
 
-                        {% if user.is_authenticated and user.is_staff %}
+                        {% if perms.mainapp.change_menu or perms.mainapp.add_menu %}
                         <td class="text-nowrap">
 
+                            {% if perms.mainapp.change_menu %}
                             <button type="button"
                                     class="btn btn-warning btn-sm"
                                     data-menu-id="{{ record.menuID }}"
@@ -202,19 +203,21 @@
                                     onclick="editMenu(this)">
                                 Edit
                             </button>
+                            {% endif %}
 
+                            {% if perms.mainapp.delete_menu %}
                             <form method="POST"
                                   action="{% url 'menu_remove' record.menuID %}"
                                   class="d-inline"
                                   onsubmit="return confirm('Remove this menu item?');">
 
                                 {% csrf_token %}
-
                                 <button type="submit"
                                         class="btn btn-danger btn-sm">
                                     Remove
                                 </button>
                             </form>
+                            {% endif %}
 
                         </td>
                         {% endif %}
@@ -222,7 +225,7 @@
 
                     {% empty %}
                     <tr>
-                        <td colspan="{% if user.is_authenticated and user.is_staff %}8{% else %}7{% endif %}"
+                        <td colspan="{% if perms.mainapp.add_menu or perms.mainapp.change_menu %}8{% else %}7{% endif %}"
                             class="text-center text-muted">
                             No menu records found.
                         </td>
@@ -236,7 +239,7 @@
     </div>
 </div>
 
-{% if user.is_authenticated and user.is_staff %}
+{% if perms.mainapp.add_menu or perms.mainapp.change_menu %}
 
 <script>
 function editMenu(button) {
