@@ -21,17 +21,114 @@ def home(request):
 
 
 # Recipe details page
-@staff_required
-def recipe_detail(request):
+def _recipes_from_json():
+    """Fallback used only if the RecipeDetails table is missing."""
     json_path = Path(__file__).resolve().parent / "Recipes.json"
 
     with open(json_path, encoding="utf-8") as json_file:
         data = json.load(json_file)
 
-    recipes = data["recipe"]
-    context = {"recipes": recipes}
+    recipes = []
+    for item in data["recipe"]:
+        if not item.get("id"):
+            continue
+        item["nutrition"] = item.get("nutrition facts", "")
+        recipes.append(item)
+    return recipes
 
-    return render(request, "recipe.html", context)
+
+def _recipes_from_db():
+    with connection.cursor() as cursor:
+        cursor.execute(
+            """
+            SELECT r.recipeID, r.recipeName, d.category, d.servings, d.price,
+                   d.source, d.ingredients, d.instructions, d.nutrition
+            FROM Recipe r
+            JOIN RecipeDetails d ON d.recipeID = r.recipeID
+            ORDER BY r.recipeID
+            """
+        )
+        rows = cursor.fetchall()
+
+    recipes = []
+    for (recipe_id, name, category, servings, price,
+         source, ingredients, instructions, nutrition) in rows:
+        try:
+            ingredient_list = json.loads(ingredients or "[]")
+        except ValueError:
+            ingredient_list = []
+        recipes.append({
+            "id": recipe_id,
+            "name": name,
+            "category": category,
+            "servings": servings,
+            "price": price,
+            "source": source,
+            "ingredients": ingredient_list,
+            "instructions": instructions or "",
+            "nutrition": nutrition or "",
+        })
+    return recipes
+
+
+@staff_required
+def recipe_detail(request):
+
+    # Handle Edit Recipe submissions
+    if request.method == "POST" and request.POST.get("action") == "edit":
+        recipe_id = request.POST.get("recipeID", "").strip()
+        name = request.POST.get("recipeName", "").strip()
+        instructions = request.POST.get("instructions", "").strip()
+        nutrition = request.POST.get("nutrition", "").strip()
+
+        try:
+            servings = int(request.POST.get("servings", "").strip())
+            price = Decimal(request.POST.get("price", "").strip())
+
+            if not recipe_id or len(recipe_id) > 8:
+                raise ValueError("Select a valid recipe.")
+            if not name or len(name) > 64:
+                raise ValueError("Recipe name is required (64 characters max).")
+            if servings < 1:
+                raise ValueError("Servings must be at least 1.")
+            if price < 0 or price >= 10000:
+                raise ValueError("Enter a valid price.")
+
+            with transaction.atomic():
+                with connection.cursor() as cursor:
+                    cursor.execute(
+                        "UPDATE Recipe SET recipeName = %s WHERE recipeID = %s",
+                        [name, recipe_id]
+                    )
+                    if cursor.rowcount != 1:
+                        raise ValueError("Recipe not found.")
+
+                    cursor.execute(
+                        """
+                        UPDATE RecipeDetails
+                        SET servings = %s, price = %s,
+                            instructions = %s, nutrition = %s
+                        WHERE recipeID = %s
+                        """,
+                        [servings, price, instructions, nutrition, recipe_id]
+                    )
+                    if cursor.rowcount != 1:
+                        raise ValueError("Recipe details not found.")
+
+            messages.success(request, "Recipe updated.")
+        except (ValueError, InvalidOperation) as error:
+            messages.error(request, str(error) or "Enter valid recipe values.")
+        except DatabaseError:
+            messages.error(request, "Could not update the recipe.")
+
+        return redirect("recipe")
+
+    try:
+        recipes = _recipes_from_db()
+    except DatabaseError:
+        recipes = _recipes_from_json()
+
+    return render(request, "recipe.html", {"recipes": recipes})
 
 
 # Inventory Management page
