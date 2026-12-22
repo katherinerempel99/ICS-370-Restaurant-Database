@@ -1,45 +1,381 @@
+
 {% extends "base.html" %}
 
-{% block title %}Customer Inquiry{% endblock %}
+{% block title %}Event Inquiries | Restaurant Management{% endblock %}
 
 {% block content %}
 
-<h1 class="page-title">Customer Inquiry</h1>
+<!-- Page Banner -->
+<section class="dashboard-banner">
 
-<p>
-    Interested in hosting an event at our restaurant?
-    Submit an inquiry using the form below.
-</p>
+    <p class="hero-label">
+        Let's Plan Something Special
+    </p>
 
+    <h1>Host Your Next Event With Us</h1>
+
+    <p class="mb-0">
+        Tell us about your upcoming event.
+        We would love to help make it memorable.
+    </p>
+
+</section>
+
+
+<!-- Success and Error Messages -->
 {% for message in messages %}
-    <div class="alert alert-info">
-        {{ message }}
-    </div>
-{% endfor %}
 
-<form method="POST">
+<div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show"
+     role="alert">
 
-    {% csrf_token %}
+    {{ message }}
 
-    {{ form.non_field_errors }}
-
-    {% for field in form %}
-        <div class="mb-3">
-            {{ field.label_tag }}
-            {{ field }}
-
-            {% for error in field.errors %}
-                <div class="text-danger">
-                    {{ error }}
-                </div>
-            {% endfor %}
-        </div>
-    {% endfor %}
-
-    <button type="submit" class="btn btn-primary">
-        Submit Inquiry
+    <button type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Close">
     </button>
 
-</form>
+</div>
+
+{% endfor %}
+
+
+<div class="row g-4">
+
+    <!-- Customer Inquiry Form -->
+    <div class="col-lg-8">
+
+        <section class="card management-panel">
+
+            <div class="card-header management-panel-header">
+
+                <div class="d-flex align-items-center gap-2">
+
+                    <i class="bi bi-calendar-event"
+                       aria-hidden="true"></i>
+
+                    <h2 class="h5 mb-0">
+                        Event Inquiry Form
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <div class="card-body">
+
+                <p class="text-muted mb-4">
+                    Complete the form below with your contact
+                    information and event details.
+                </p>
+
+                <form method="POST"
+                      class="inquiry-form">
+
+                    {% csrf_token %}
+
+                    <!-- General Form Errors -->
+                    {% if form.non_field_errors %}
+
+                    <div class="alert alert-danger"
+                         role="alert">
+
+                        {{ form.non_field_errors }}
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- Django Form Fields -->
+                    {% for field in form %}
+
+                        {% if field.is_hidden %}
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+
+                            <div class="text-danger small mb-2"
+                                 role="alert">
+                                {{ error }}
+                            </div>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                        <div class="mb-4 inquiry-field">
+
+                            <label for="{{ field.id_for_label }}"
+                                   class="form-label">
+
+                                {{ field.label }}
+
+                                {% if field.field.required %}
+
+                                <span class="text-danger"
+                                      aria-hidden="true">*</span>
+
+                                {% endif %}
+
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+
+                            <div class="form-text">
+
+                                {{ field.help_text }}
+
+                            </div>
+
+                            {% endif %}
+
+                            {% for error in field.errors %}
+
+                            <div class="text-danger small mt-2"
+                                 role="alert">
+
+                                <i class="bi bi-exclamation-circle me-1"
+                                   aria-hidden="true"></i>
+
+                                {{ error }}
+
+                            </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+
+                    <p class="text-muted small mb-4">
+                        Fields marked with
+                        <span class="text-danger">*</span>
+                        are required.
+                    </p>
+
+
+                    <!-- Submit Inquiry -->
+                    <button type="submit"
+                            class="btn btn-primary px-4 py-3 inquiry-submit">
+
+                        <i class="bi bi-send me-2"
+                           aria-hidden="true"></i>
+
+                        Submit Inquiry
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- Event Information Sidebar -->
+    <div class="col-lg-4">
+
+        <aside class="inquiry-sidebar">
+
+            <!-- Event Occasions -->
+            <div class="card management-panel mb-4">
+
+                <div class="card-body">
+
+                    <div class="feature-icon">
+
+                        <i class="bi bi-calendar-heart"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <h2 class="inquiry-sidebar-heading">
+                        Make It Memorable
+                    </h2>
+
+                    <p class="text-muted">
+                        Tell us about the occasion
+                        you have in mind.
+                    </p>
+
+                    <hr>
+
+                    <div class="event-option">
+
+                        <i class="bi bi-cake2"
+                           aria-hidden="true"></i>
+
+                        <span>Birthday Celebrations</span>
+
+                    </div>
+
+                    <div class="event-option">
+
+                        <i class="bi bi-people"
+                           aria-hidden="true"></i>
+
+                        <span>Family Gatherings</span>
+
+                    </div>
+
+                    <div class="event-option">
+
+                        <i class="bi bi-briefcase"
+                           aria-hidden="true"></i>
+
+                        <span>Corporate Events</span>
+
+                    </div>
+
+                    <div class="event-option">
+
+                        <i class="bi bi-heart"
+                           aria-hidden="true"></i>
+
+                        <span>Special Occasions</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- What Happens Next -->
+            <div class="card management-panel mb-4">
+
+                <div class="card-body">
+
+                    <h2 class="inquiry-sidebar-heading">
+
+                        <i class="bi bi-info-circle me-2"
+                           aria-hidden="true"></i>
+
+                        What Happens Next?
+
+                    </h2>
+
+                    <div class="inquiry-step">
+
+                        <span class="inquiry-step-number">
+                            1
+                        </span>
+
+                        <div>
+
+                            <strong>Submit Your Inquiry</strong>
+
+                            <p>
+                                Provide your contact information
+                                and event details.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="inquiry-step">
+
+                        <span class="inquiry-step-number">
+                            2
+                        </span>
+
+                        <div>
+
+                            <strong>Inquiry Review</strong>
+
+                            <p>
+                                Your inquiry is made available
+                                to restaurant staff for review.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="inquiry-step">
+
+                        <span class="inquiry-step-number">
+                            3
+                        </span>
+
+                        <div>
+
+                            <strong>Event Coordination</strong>
+
+                            <p>
+                                Further arrangements can be
+                                discussed with restaurant staff.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="inquiry-notice">
+
+                        <i class="bi bi-info-circle me-1"
+                           aria-hidden="true"></i>
+
+                        Submitting an inquiry does not
+                        confirm an event reservation.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Store Information -->
+            <div class="card management-panel">
+
+                <div class="card-body">
+
+                    <h2 class="inquiry-sidebar-heading">
+
+                        <i class="bi bi-geo-alt me-2"
+                           aria-hidden="true"></i>
+
+                        Our Locations
+
+                    </h2>
+
+                    <p class="text-muted">
+
+                        Explore restaurant locations
+                        and operating hours.
+
+                    </p>
+
+                    <a href="{% url 'StoreInfo' %}"
+                       class="btn btn-outline-brand w-100">
+
+                        View Store Information
+
+                        <i class="bi bi-arrow-right ms-1"
+                           aria-hidden="true"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
 
 {% endblock %}

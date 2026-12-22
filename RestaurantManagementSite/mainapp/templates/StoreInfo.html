@@ -1,38 +1,376 @@
-{% extends "base.html" %} {% block title %} Store Information Page {% endblock %}
+
+{% extends "base.html" %}
+
+{% block title %}Store Information | Restaurant Management{% endblock %}
+
 {% block content %}
 
+<!-- Page Banner -->
+<section class="dashboard-banner">
 
-<h1>Store Information</h1>
+    <p class="hero-label">
+        Come Visit Us
+    </p>
 
-    <h3 class="mt-4">Store Locations</h3>
-    <table class="table table-striped table-bordered">
-        <thead class="thead-dark">
-            <tr>
-                <th>Address</th>
-                <th>Hours</th>
-                <th>Emails</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for Store in stores %}
-            <tr>
-                <td>{{ Store.address }}</td>
-                <td>{{ Store.hours|default:"Not available" }}</td>
-                <td>{{ Store.storeEmail }}</td>
-            </tr>
-            {% empty %}
-            <tr>
-                <td colspan="3">No stores available.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-    <h2>Phone Numbers:</h2>
-<p>  123 Apple Street: 485-946-xxxx
-    <br> 17th Lane: 651-485-xxxx
-    <br> Turtle Drive: 149-671-xxxx
-</p>
+    <h1>Our Restaurant Locations</h1>
+
+    <p class="mb-0">
+        Explore our locations, operating hours,
+        and contact information.
+    </p>
+
+</section>
 
 
+<!-- Store Locations Heading -->
+<section class="mb-5">
+
+    <h2 class="section-heading">
+        Find a Location
+    </h2>
+
+    <div class="gold-divider"></div>
+
+    <p class="section-description">
+        Explore our restaurant locations and find
+        the information you need to plan your visit.
+    </p>
+
+
+    <!-- Store Location Cards -->
+    <div class="row g-4 justify-content-center">
+
+        {% for Store in stores %}
+
+        <div class="col-md-6 col-xl-4">
+
+            <article class="card management-panel store-card">
+
+                <!-- Store Card Header -->
+                <div class="store-card-header">
+
+                    <div class="store-icon">
+
+                        <i class="bi bi-shop"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <h3 class="store-card-title">
+
+                        {{ Store.address }}
+
+                    </h3>
+
+                    <span class="store-location-label">
+
+                        <i class="bi bi-geo-alt me-1"
+                           aria-hidden="true"></i>
+
+                        Restaurant Location
+
+                    </span>
+
+                </div>
+
+
+                <!-- Store Information -->
+                <div class="card-body">
+
+                    <!-- Address -->
+                    <div class="store-detail">
+
+                        <div class="store-detail-icon">
+
+                            <i class="bi bi-geo-alt"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="store-detail-content">
+
+                            <h4>Address</h4>
+
+                            <p>
+
+                                {{ Store.address }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Operating Hours -->
+                    <div class="store-detail">
+
+                        <div class="store-detail-icon">
+
+                            <i class="bi bi-clock"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="store-detail-content">
+
+                            <h4>Operating Hours</h4>
+
+                            <p class="store-hours">
+
+                                {{ Store.hours|default:"Not available" }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Email Address -->
+                    <div class="store-detail">
+
+                        <div class="store-detail-icon">
+
+                            <i class="bi bi-envelope"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="store-detail-content">
+
+                            <h4>Email Address</h4>
+
+                            {% if Store.storeEmail %}
+
+                            <a href="mailto:{{ Store.storeEmail }}"
+                               class="store-email">
+
+                                {{ Store.storeEmail }}
+
+                            </a>
+
+                            {% else %}
+
+                            <p>Not available</p>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        {% empty %}
+
+        <!-- Empty Store Locations -->
+        <div class="col-12">
+
+            <div class="card management-panel">
+
+                <div class="empty-state">
+
+                    <i class="bi bi-shop"
+                       aria-hidden="true"></i>
+
+                    <h3>No Locations Available</h3>
+
+                    <p class="text-muted mb-0">
+
+                        There are currently no restaurant
+                        locations listed.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- Phone Directory -->
+<section class="card management-panel mb-5">
+
+    <div class="card-header management-panel-header">
+
+        <div class="d-flex align-items-center gap-2">
+
+            <i class="bi bi-telephone"
+               aria-hidden="true"></i>
+
+            <h2 class="h5 mb-0">
+                Phone Directory
+            </h2>
+
+        </div>
+
+    </div>
+
+    <div class="card-body">
+
+        <p class="text-muted mb-4">
+
+            Reference phone information for
+            our restaurant locations.
+
+        </p>
+
+        <div class="row g-3">
+
+            <!-- Location One -->
+            <div class="col-md-4">
+
+                <div class="store-phone-card">
+
+                    <div class="store-detail-icon">
+
+                        <i class="bi bi-telephone"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>123 Apple Street</h3>
+
+                        <p>485-946-xxxx</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Location Two -->
+            <div class="col-md-4">
+
+                <div class="store-phone-card">
+
+                    <div class="store-detail-icon">
+
+                        <i class="bi bi-telephone"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>17th Lane</h3>
+
+                        <p>651-485-xxxx</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Location Three -->
+            <div class="col-md-4">
+
+                <div class="store-phone-card">
+
+                    <div class="store-detail-icon">
+
+                        <i class="bi bi-telephone"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Turtle Drive</h3>
+
+                        <p>149-671-xxxx</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Placeholder Notice -->
+        <div class="inquiry-notice mt-4">
+
+            <i class="bi bi-info-circle me-1"
+               aria-hidden="true"></i>
+
+            The phone numbers shown above are placeholders.
+            Please refer to the listed store email addresses
+            for available contact information.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Event Inquiry Call to Action -->
+<section class="store-cta">
+
+    <div class="store-cta-icon">
+
+        <i class="bi bi-calendar-heart"
+           aria-hidden="true"></i>
+
+    </div>
+
+    <p class="hero-label">
+        Celebrate With Us
+    </p>
+
+    <h2>Planning a Special Event?</h2>
+
+    <p>
+
+        Tell us about your upcoming celebration,
+        gathering, or special occasion through
+        our event inquiry form.
+
+    </p>
+
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+
+        <a href="{% url 'customer_inquiry' %}"
+           class="btn btn-gold px-4 py-2">
+
+            Submit an Inquiry
+
+            <i class="bi bi-arrow-right ms-1"
+               aria-hidden="true"></i>
+
+        </a>
+
+        <a href="{% url 'menu_list' %}"
+           class="btn btn-outline-light px-4 py-2">
+
+            <i class="bi bi-book me-1"
+               aria-hidden="true"></i>
+
+            Explore Our Menu
+
+        </a>
+
+    </div>
+
+</section>
 
 {% endblock %}
