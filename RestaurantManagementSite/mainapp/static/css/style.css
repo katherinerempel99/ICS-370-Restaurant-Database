@@ -1,57 +1,114 @@
 
-/* Website Colors */
+/* =========================================
+   Restaurant Management System
+   Shared Website Styles
+   ========================================= */
+
 :root {
     --primary: #801f29;
     --primary-dark: #5c141c;
+    --primary-light: #a63a44;
     --gold: #d4a853;
     --cream: #fff8ee;
     --white: #ffffff;
-    --dark: #292323;
+    --dark: #252525;
+    --muted: #6c757d;
+    --border: #e8ded2;
 }
 
-/* General Layout */
+
+/* =========================================
+   General Layout
+   ========================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
+    font-family: "Segoe UI", Arial, sans-serif;
     background-color: var(--cream);
     color: var(--dark);
-    font-family: Arial, sans-serif;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    margin: 0;
 }
 
 main {
     flex: 1;
 }
 
+h1, h2, h3, h4 {
+    font-weight: 600;
+}
+
 a {
     color: var(--primary);
+    text-decoration: none;
 }
 
-/* Navigation and Footer */
-.site-navbar,
-.site-footer {
-    background-color: var(--primary);
-    color: var(--white);
-    padding: 15px;
+a:hover {
+    color: var(--primary-dark);
 }
+
+
+/* =========================================
+   Compact Navigation
+   ========================================= */
 
 .site-navbar {
+    background-color: var(--primary);
     border-bottom: 3px solid var(--gold);
+    padding: 12px 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.site-navbar .navbar-brand {
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.3px;
+    color: var(--white);
+    white-space: nowrap;
+    margin-right: 24px;
+}
+
+.brand-icon {
+    color: var(--gold);
+    margin-right: 6px;
+}
+
+.site-navbar .navbar-nav {
+    gap: 2px;
 }
 
 .site-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+    padding: 8px 10px !important;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-radius: 6px;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link.active {
     color: var(--white);
+    background-color: rgba(255, 255, 255, 0.12);
 }
 
-.site-navbar .nav-link:hover {
-    color: var(--gold);
+.site-navbar .btn-gold {
+    font-size: 0.85rem;
+    padding: 8px 14px;
+    white-space: nowrap;
 }
 
-.site-footer {
-    border-top: 3px solid var(--gold);
-}
 
-/* Buttons */
+/* =========================================
+   Buttons
+   ========================================= */
+
 .btn-primary {
     --bs-btn-bg: var(--primary);
     --bs-btn-border-color: var(--primary);
@@ -59,72 +116,1923 @@ a {
     --bs-btn-hover-border-color: var(--primary-dark);
     --bs-btn-active-bg: var(--primary-dark);
     --bs-btn-active-border-color: var(--primary-dark);
+    --bs-btn-focus-shadow-rgb: 128, 31, 41;
 }
 
 .btn-gold {
     background-color: var(--gold);
+    border: 1px solid var(--gold);
     color: var(--dark);
+    font-weight: 600;
 }
 
 .btn-gold:hover {
     background-color: #e0ba70;
+    border-color: #e0ba70;
     color: var(--dark);
 }
 
-/* Homepage and Dashboard */
-.hero-section,
-.dashboard-banner {
-    background-color: var(--primary);
-    color: var(--white);
-    padding: 30px;
-    border-radius: 8px;
-    margin-bottom: 25px;
-}
-
-.section-heading,
-.page-heading,
-.auth-heading,
-.management-card h3 {
+.btn-outline-brand {
+    border: 1px solid var(--primary);
     color: var(--primary);
 }
 
-/* Cards */
-.management-card,
+.btn-outline-brand:hover {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+
+/* =========================================
+   Homepage Hero
+   ========================================= */
+
+.hero-section {
+    background: linear-gradient(
+        135deg,
+        var(--primary-dark),
+        var(--primary)
+    );
+    color: var(--white);
+    padding: 80px 45px;
+    border-radius: 18px;
+    margin-bottom: 45px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-label {
+    color: #f1d49a;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.hero-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.15;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+.hero-decoration {
+    font-size: 8rem;
+    color: var(--gold);
+    opacity: 0.85;
+    text-align: center;
+}
+
+.hero-section .btn-outline-light:hover {
+    color: var(--primary-dark);
+}
+
+
+/* =========================================
+   Section Headings
+   ========================================= */
+
+.section-heading {
+    text-align: center;
+    color: var(--primary);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.gold-divider {
+    width: 60px;
+    height: 3px;
+    background-color: var(--gold);
+    margin: 15px auto 25px;
+    border-radius: 3px;
+}
+
+
+/* =========================================
+   Homepage Feature Cards
+   ========================================= */
+
+.feature-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px 24px;
+    text-align: center;
+    height: 100%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: var(--cream);
+    color: var(--primary);
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    color: var(--primary);
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.feature-card .btn {
+    margin-top: auto;
+}
+
+
+/* =========================================
+   Shared Management Pages
+   ========================================= */
+
+.page-heading {
+    color: var(--primary);
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.page-description {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.card {
+    border-color: var(--border);
+    border-radius: 12px;
+}
+
+.card-header.bg-dark {
+    background-color: var(--primary) !important;
+    color: var(--white);
+}
+
+.table {
+    vertical-align: middle;
+}
+
+.table-responsive {
+    border-radius: 8px;
+}
+
+.form-control,
+.form-select {
+    border-radius: 6px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 0.2rem rgba(128, 31, 41, 0.12);
+}
+
+
+/* =========================================
+   Authentication Pages
+   ========================================= */
+
+.auth-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 15px;
+    min-height: 65vh;
+}
+
 .auth-card {
     background-color: var(--white);
-    border: 1px solid #ddd;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 460px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.registration-card {
+    max-width: 540px;
+}
+
+.auth-heading {
+    color: var(--primary);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.auth-card .feature-icon {
+    width: 76px;
+    height: 76px;
+    font-size: 2rem;
+    margin-bottom: 18px;
+}
+
+.auth-card .form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+.auth-card .form-label i {
+    color: var(--primary);
+}
+
+.auth-card .form-control {
+    padding: 12px 14px;
+    background-color: #fdfcfb;
+}
+
+.auth-card input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]) {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    background-color: #fdfcfb;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-card input:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 0.2rem rgba(128, 31, 41, 0.12);
+}
+
+.auth-card input::placeholder {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.auth-card .form-text {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+.auth-card .form-text ul {
+    padding-left: 18px;
+    margin-top: 8px;
+}
+
+.auth-card .form-text li {
+    margin-bottom: 4px;
+}
+
+.auth-card .btn {
+    font-weight: 600;
+}
+
+.auth-card .alert {
     border-radius: 8px;
-    padding: 25px;
+    font-size: 0.9rem;
+}
+
+.auth-divider {
+    height: 1px;
+    background-color: var(--border);
+    margin: 28px 0;
+}
+
+.auth-back-link {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.auth-back-link:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   Customer and Administrator Dashboards
+   ========================================= */
+
+.dashboard-banner {
+    background: linear-gradient(
+        135deg,
+        var(--primary-dark),
+        var(--primary)
+    );
+    color: var(--white);
+    border-radius: 16px;
+    padding: 40px;
+    margin-bottom: 32px;
+    border-bottom: 4px solid var(--gold);
+}
+
+.dashboard-banner .hero-label {
+    margin-bottom: 12px;
+}
+
+.dashboard-banner h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    margin-bottom: 14px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-banner p:not(.hero-label) {
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.7;
+}
+
+.dashboard-role {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--gold);
+    color: var(--dark);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 8px;
 }
 
 .management-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    height: 100%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.management-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.management-card h3 {
+    color: var(--primary);
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+}
+
+.management-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.management-card .feature-icon {
+    width: 58px;
+    height: 58px;
+    font-size: 1.5rem;
+}
+
+.management-card .btn {
+    width: 100%;
+    margin-top: auto;
+    padding: 10px 16px;
+}
+
+
+/* =========================================
+   Customer Account Information
+   ========================================= */
+
+.account-card {
+    padding: 32px;
+}
+
+.account-card:hover {
+    transform: none;
+}
+
+.account-card .page-heading {
+    font-size: 1.65rem;
+}
+
+.account-card .feature-icon {
+    flex-shrink: 0;
+}
+
+.account-detail {
+    background-color: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
     height: 100%;
 }
 
-/* Login and Registration */
-.auth-wrapper {
-    display: flex;
-    justify-content: center;
-    padding: 30px 0;
+.account-detail dt {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
 }
 
-.auth-card {
-    width: 100%;
-    max-width: 460px;
-    border-top: 4px solid var(--gold);
+.account-detail dd {
+    color: var(--dark);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
 }
 
-.auth-card input {
+
+/* =========================================
+   Empty States
+   ========================================= */
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.empty-state > i {
     display: block;
-    width: 100%;
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    font-size: 3.5rem;
+    color: #a99b8b;
+    margin-bottom: 20px;
 }
 
-/* Accessibility */
+.empty-state h3 {
+    color: var(--primary);
+}
+
+
+/* =========================================
+   Management Panels
+   ========================================= */
+
+.management-panel {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: var(--white);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.management-panel-header {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 18px 24px;
+    border-bottom: 3px solid var(--gold);
+}
+
+.management-panel-header i {
+    color: var(--gold);
+    font-size: 1.2rem;
+}
+
+.management-panel .card-body {
+    padding: 24px;
+}
+
+.management-panel .form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--dark);
+}
+
+.management-panel .form-control,
+.management-panel .form-select {
+    min-height: 44px;
+    background-color: #fdfcfb;
+}
+
+.management-panel .form-control::placeholder {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+
+/* =========================================
+   Menu Toolbar
+   ========================================= */
+
+.menu-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.record-summary {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--cream);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 14px 22px;
+}
+
+.record-label {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.record-count {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.menu-search {
+    width: 100%;
+    max-width: 320px;
+}
+
+.menu-search .input-group-text {
+    background-color: var(--cream);
+    color: var(--primary);
+    border-color: var(--border);
+}
+
+.menu-search .form-text {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+
+/* =========================================
+   Restaurant Management Tables
+   ========================================= */
+
+.restaurant-table {
+    font-size: 0.9rem;
+}
+
+.restaurant-table thead th {
+    background-color: var(--primary-dark);
+    color: var(--white);
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 15px 12px;
+    border-bottom: 3px solid var(--gold);
+}
+
+.restaurant-table tbody td {
+    padding: 16px 12px;
+    border-color: var(--border);
+    vertical-align: middle;
+}
+
+.restaurant-table tbody tr:nth-child(even) td {
+    background-color: #fcf8f3;
+}
+
+.restaurant-table tbody tr:hover td {
+    background-color: var(--cream);
+}
+
+.restaurant-table .btn-sm {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.restaurant-table .btn-outline-danger {
+    margin-left: 4px;
+}
+
+.restaurant-table tr[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   Menu Record Styling
+   ========================================= */
+
+.menu-id {
+    display: inline-block;
+    background-color: #f1ece6;
+    color: var(--dark);
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.menu-item-name {
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.menu-category {
+    display: inline-block;
+    background-color: var(--cream);
+    color: var(--primary-dark);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.menu-price {
+    color: var(--primary);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   Menu Form States
+   ========================================= */
+
+#menuForm input[readonly] {
+    background-color: #f1ece6;
+    cursor: not-allowed;
+}
+
+#menuForm #cancelButton[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   Footer
+   ========================================= */
+
+.site-footer {
+    background-color: var(--primary-dark);
+    color: rgba(255, 255, 255, 0.85);
+    border-top: 3px solid var(--gold);
+    padding: 30px 0;
+    margin-top: 50px;
+}
+
+.site-footer h5 {
+    color: var(--white);
+    margin-bottom: 12px;
+}
+
+.site-footer p {
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.7;
+}
+
+.site-footer a {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.site-footer a:hover {
+    color: var(--gold);
+}
+
+.site-footer .brand-icon {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 18px;
+    margin-top: 20px;
+    font-size: 0.85rem;
+}
+
+.site-footer .footer-bottom p:last-child {
+    color: #f1d49a;
+}
+
+
+/* =========================================
+   Accessibility
+   ========================================= */
+
 a:focus-visible,
 button:focus-visible {
     outline: 3px solid var(--gold);
     outline-offset: 3px;
+}
+
+
+/* =========================================
+   Large Desktop Navigation
+   ========================================= */
+
+@media (min-width: 1200px) {
+
+    .site-navbar .container {
+        max-width: 1440px;
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .site-navbar .navbar-collapse {
+        justify-content: flex-end;
+    }
+
+    .site-navbar .navbar-nav {
+        flex-grow: 0 !important;
+        justify-content: flex-end !important;
+    }
+
+    .site-navbar .nav-item {
+        flex: 0 0 auto;
+    }
+
+}
+
+
+/* =========================================
+   Smaller Desktop Navigation
+   ========================================= */
+
+@media (min-width: 992px) and (max-width: 1199px) {
+
+    .site-navbar .container {
+        max-width: 100%;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .site-navbar .navbar-brand {
+        font-size: 0.95rem;
+        margin-right: 12px;
+    }
+
+    .site-navbar .nav-link {
+        font-size: 0.75rem;
+        padding: 8px 6px !important;
+    }
+
+    .site-navbar .navbar-nav {
+        gap: 0;
+        flex-grow: 0 !important;
+    }
+
+    .site-navbar .navbar-collapse {
+        justify-content: flex-end;
+    }
+
+    .site-navbar .btn-gold {
+        font-size: 0.75rem;
+        padding: 8px 10px;
+    }
+
+}
+
+
+/* =========================================
+   Tablet and Mobile Navigation
+   ========================================= */
+
+@media (max-width: 991px) {
+
+    .site-navbar {
+        padding: 12px 0;
+    }
+
+    .site-navbar .navbar-brand {
+        font-size: 1rem;
+        white-space: normal;
+        margin-right: 12px;
+    }
+
+    .site-navbar .navbar-nav {
+        gap: 4px;
+        padding-top: 12px;
+    }
+
+    .site-navbar .nav-link {
+        font-size: 0.95rem;
+        padding: 10px 12px !important;
+        white-space: normal;
+    }
+
+    .site-navbar .btn-gold {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+}
+
+
+/* =========================================
+   Tablet Responsiveness
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .hero-section {
+        padding: 45px 25px;
+        text-align: center;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+    }
+
+    .hero-decoration {
+        font-size: 5rem;
+        margin-top: 25px;
+    }
+
+    .hero-section .d-flex {
+        justify-content: center;
+    }
+
+    .site-navbar .nav-link {
+        margin-top: 5px;
+    }
+
+    .feature-card {
+        padding: 25px 20px;
+    }
+
+    .site-footer {
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================
+   Mobile Responsiveness
+   ========================================= */
+
+@media (max-width: 576px) {
+
+    /* Authentication */
+
+    .auth-wrapper {
+        padding: 20px 0;
+    }
+
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .auth-heading {
+        font-size: 1.7rem;
+    }
+
+    .auth-card .feature-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.6rem;
+    }
+
+    /* Dashboards */
+
+    .dashboard-banner {
+        padding: 25px 20px;
+    }
+
+    .management-card {
+        padding: 22px;
+    }
+
+    .account-card {
+        padding: 22px;
+    }
+
+    .account-card .page-heading {
+        font-size: 1.3rem;
+    }
+
+    .account-detail {
+        padding: 16px;
+    }
+
+    .empty-state {
+        padding: 25px 10px;
+    }
+
+    /* Management Panels */
+
+    .management-panel .card-body {
+        padding: 16px;
+    }
+
+    .management-panel-header {
+        padding: 16px;
+    }
+
+    /* Menu */
+
+    .menu-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .menu-search {
+        max-width: 100%;
+    }
+
+    .restaurant-table {
+        font-size: 0.85rem;
+    }
+
+    #menuForm #submitButton,
+    #menuForm #cancelButton {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+}
+
+
+/* =========================================
+   Reduced Motion Accessibility
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .feature-card,
+    .site-navbar .nav-link,
+    .auth-card input,
+    .management-card {
+        transition: none;
+    }
+
+    .feature-card:hover,
+    .management-card:hover {
+        transform: none;
+    }
+
+}
+
+/* =========================================
+   Recipe Management
+   ========================================= */
+
+.recipe-card {
+    height: 100%;
+}
+
+.recipe-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--white);
+    overflow-wrap: anywhere;
+}
+
+.recipe-category {
+    display: inline-block;
+    background-color: var(--gold);
+    color: var(--dark);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   Recipe Summary
+   ========================================= */
+
+.recipe-stat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background-color: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    height: 100%;
+}
+
+.recipe-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background-color: var(--white);
+    color: var(--primary);
+    border-radius: 50%;
+    font-size: 1.4rem;
+}
+
+.recipe-stat-label {
+    display: block;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.recipe-stat-value {
+    display: block;
+    color: var(--primary);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   Recipe Content
+   ========================================= */
+
+.recipe-section {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.recipe-section-heading {
+    color: var(--primary);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.recipe-section-heading i {
+    color: var(--primary);
+}
+
+
+/* =========================================
+   Ingredients
+   ========================================= */
+
+.ingredient-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ingredient-tag {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--cream);
+    color: var(--primary-dark);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 7px 14px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.ingredient-tag i {
+    color: var(--primary);
+}
+
+
+/* =========================================
+   Preparation Instructions
+   ========================================= */
+
+.recipe-instructions {
+    color: var(--dark);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.recipe-instructions p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   Nutrition Facts
+   ========================================= */
+
+.recipe-nutrition {
+    background-color: var(--cream);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.recipe-nutrition .recipe-section-heading {
+    margin-bottom: 10px;
+}
+
+.recipe-nutrition p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   Expandable Recipe Editor
+   ========================================= */
+
+.recipe-editor {
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.recipe-editor summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    background-color: var(--cream);
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 0.2s;
+}
+
+.recipe-editor summary::-webkit-details-marker {
+    display: none;
+}
+
+.recipe-editor summary:hover {
+    background-color: #f3e6d4;
+}
+
+.recipe-editor summary:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: -4px;
+}
+
+.recipe-chevron {
+    transition: transform 0.2s;
+}
+
+.recipe-editor[open] .recipe-chevron {
+    transform: rotate(180deg);
+}
+
+.recipe-editor[open] summary {
+    border-bottom: 1px solid var(--border);
+}
+
+.recipe-editor-body {
+    background-color: var(--white);
+    padding: 24px;
+}
+
+.recipe-editor textarea {
+    resize: vertical;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   Recipe Search States
+   ========================================= */
+
+.recipe-record[hidden],
+#recipeEmptySearch[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   Recipe Mobile Responsiveness
+   ========================================= */
+
+@media (max-width: 576px) {
+
+    .recipe-title {
+        font-size: 1.25rem;
+    }
+
+    .recipe-stat {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .recipe-stat-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 1.2rem;
+    }
+
+    .recipe-stat-value {
+        font-size: 1.3rem;
+    }
+
+    .recipe-section-heading {
+        font-size: 1rem;
+    }
+
+    .ingredient-tag {
+        font-size: 0.8rem;
+        padding: 6px 10px;
+    }
+
+    .recipe-nutrition {
+        padding: 16px;
+    }
+
+    .recipe-editor summary {
+        padding: 14px 16px;
+    }
+
+    .recipe-editor-body {
+        padding: 16px;
+    }
+
+    .recipe-editor-body .btn {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================
+   Recipe Accessibility
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .recipe-editor summary,
+    .recipe-chevron {
+        transition: none;
+    }
+
+}
+
+/* =========================================
+   Inventory Management
+   ========================================= */
+
+.inventory-actions {
+    min-width: 230px;
+}
+
+.inventory-actions .form-control-sm {
+    min-height: 34px;
+}
+
+.inventory-quantity-input {
+    width: 110px;
+    min-width: 90px;
+}
+
+.inventory-actions .btn-outline-danger {
+    margin-left: 0;
+}
+
+.inventory-actions .btn {
+    font-weight: 600;
+}
+
+#inventorySearchStatus {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+#inventoryTable td:nth-child(4) {
+    min-width: 180px;
+}
+
+#inventoryTable td:nth-child(5) {
+    white-space: nowrap;
+}
+
+.inventory-record[hidden],
+#inventoryEmptySearch[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   Inventory Mobile Responsiveness
+   ========================================= */
+
+@media (max-width: 576px) {
+
+    .inventory-actions {
+        min-width: 210px;
+    }
+
+    .inventory-quantity-input {
+        width: 90px;
+    }
+
+    #inventoryTable td:nth-child(4) {
+        min-width: 150px;
+    }
+
+}
+
+/* =========================================
+   Customer Inquiry Form
+   ========================================= */
+
+.inquiry-form .form-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+.inquiry-form input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+.inquiry-form select,
+.inquiry-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 14px;
+    background-color: #fdfcfb;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--dark);
+    font: inherit;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+.inquiry-form input:focus,
+.inquiry-form select:focus,
+.inquiry-form textarea:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 0.2rem rgba(128, 31, 41, 0.12);
+}
+
+.inquiry-form input::placeholder,
+.inquiry-form textarea::placeholder {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.inquiry-form textarea {
+    min-height: 140px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.inquiry-form .form-text {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+.inquiry-form .errorlist {
+    color: #b02a37;
+    margin-bottom: 0;
+    padding-left: 20px;
+}
+
+.inquiry-submit {
+    font-weight: 600;
+}
+
+
+/* =========================================
+   Customer Inquiry Sidebar
+   ========================================= */
+
+.inquiry-sidebar-heading {
+    color: var(--primary);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+}
+
+.inquiry-sidebar .feature-icon {
+    width: 64px;
+    height: 64px;
+    font-size: 1.7rem;
+    margin-bottom: 16px;
+}
+
+.inquiry-sidebar hr {
+    border-color: var(--border);
+    opacity: 1;
+    margin: 20px 0;
+}
+
+.event-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    color: var(--dark);
+    font-size: 0.9rem;
+}
+
+.event-option:last-child {
+    margin-bottom: 0;
+}
+
+.event-option i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background-color: var(--cream);
+    color: var(--primary);
+    border-radius: 50%;
+    font-size: 1rem;
+}
+
+
+/* =========================================
+   Inquiry Process Steps
+   ========================================= */
+
+.inquiry-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.inquiry-step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    background-color: var(--gold);
+    color: var(--dark);
+    border-radius: 50%;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.inquiry-step strong {
+    display: block;
+    color: var(--primary);
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.inquiry-step p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.inquiry-notice {
+    background-color: var(--cream);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 14px 16px;
+    color: var(--primary-dark);
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   Staff Inquiry Management
+   ========================================= */
+
+.inquiry-customer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 150px;
+}
+
+.inquiry-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background-color: var(--cream);
+    color: var(--primary);
+    border-radius: 50%;
+    font-size: 1rem;
+}
+
+.inquiry-contact {
+    min-width: 180px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.inquiry-contact i,
+.inquiry-location i,
+.inquiry-schedule i {
+    color: var(--primary);
+}
+
+.inquiry-location {
+    min-width: 150px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.inquiry-schedule {
+    min-width: 125px;
+    font-size: 0.85rem;
+}
+
+.inquiry-description {
+    min-width: 200px;
+    max-width: 320px;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.inquiry-actions {
+    min-width: 100px;
+}
+
+.inquiry-actions .btn-outline-danger {
+    margin-left: 0;
+    font-weight: 600;
+}
+
+.inquiry-record[hidden],
+#inquiryEmptySearch[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   Inquiry Mobile Responsiveness
+   ========================================= */
+
+@media (max-width: 576px) {
+
+    .inquiry-submit {
+        width: 100%;
+    }
+
+    .inquiry-sidebar-heading {
+        font-size: 1.25rem;
+    }
+
+    .inquiry-sidebar .feature-icon {
+        width: 54px;
+        height: 54px;
+        font-size: 1.4rem;
+    }
+
+    .inquiry-description {
+        min-width: 170px;
+    }
+
+    .inquiry-contact {
+        min-width: 160px;
+    }
+
+    .inquiry-notice {
+        padding: 12px;
+    }
+
+}
+
+
+/* =========================================
+   Inquiry Accessibility
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .inquiry-form input,
+    .inquiry-form select,
+    .inquiry-form textarea {
+        transition: none;
+    }
+
+}
+
+/* =========================================
+   Store Information
+   ========================================= */
+
+.store-card {
+    height: 100%;
+    transition: transform 0.2s,
+                box-shadow 0.2s;
+}
+
+.store-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.store-card-header {
+    background: linear-gradient(
+        135deg,
+        var(--primary-dark),
+        var(--primary)
+    );
+    color: var(--white);
+    padding: 32px 20px;
+    text-align: center;
+    border-bottom: 3px solid var(--gold);
+}
+
+.store-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    background-color: var(--cream);
+    color: var(--primary);
+    border-radius: 50%;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.store-card-title {
+    color: var(--white);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.store-location-label {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #f1d49a;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+
+/* =========================================
+   Store Contact Details
+   ========================================= */
+
+.store-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.store-detail:first-child {
+    padding-top: 0;
+}
+
+.store-detail:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.store-detail-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background-color: var(--cream);
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    font-size: 1.1rem;
+}
+
+.store-detail-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.store-detail h4 {
+    color: var(--primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.store-detail p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+.store-hours {
+    white-space: pre-line;
+}
+
+.store-email {
+    color: var(--primary);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.store-email:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   Store Phone Directory
+   ========================================= */
+
+.store-phone-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 100%;
+    background-color: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.store-phone-card .store-detail-icon {
+    background-color: var(--white);
+}
+
+.store-phone-card h3 {
+    color: var(--primary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.store-phone-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   Store Event Call to Action
+   ========================================= */
+
+.store-cta {
+    background: linear-gradient(
+        135deg,
+        var(--primary-dark),
+        var(--primary)
+    );
+    color: var(--white);
+    border-radius: 16px;
+    border-bottom: 4px solid var(--gold);
+    padding: 45px 30px;
+    text-align: center;
+}
+
+.store-cta-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: var(--gold);
+    border-radius: 50%;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.store-cta .hero-label {
+    margin-bottom: 12px;
+}
+
+.store-cta h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    margin-bottom: 16px;
+}
+
+.store-cta p:not(.hero-label) {
+    max-width: 600px;
+    margin: 0 auto 26px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.store-cta .btn-outline-light:hover {
+    color: var(--primary-dark);
+}
+
+
+/* =========================================
+   Store Mobile Responsiveness
+   ========================================= */
+
+@media (max-width: 576px) {
+
+    .store-card-header {
+        padding: 25px 16px;
+    }
+
+    .store-card-title {
+        font-size: 1.3rem;
+    }
+
+    .store-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.6rem;
+    }
+
+    .store-detail {
+        gap: 12px;
+        padding: 16px 0;
+    }
+
+    .store-detail-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+
+    .store-phone-card {
+        padding: 16px;
+    }
+
+    .store-cta {
+        padding: 30px 20px;
+    }
+
+    .store-cta .btn {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================
+   Store Accessibility
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .store-card {
+        transition: none;
+    }
+
+    .store-card:hover {
+        transform: none;
+    }
+
 }

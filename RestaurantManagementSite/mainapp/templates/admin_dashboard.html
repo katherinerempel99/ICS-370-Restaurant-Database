@@ -1,82 +1,210 @@
+
 {% extends "base.html" %}
 
-{% block title %}Administrator Dashboard{% endblock %}
+{% block title %}Administrator Dashboard | Restaurant Management{% endblock %}
 
 {% block content %}
 
 <!-- Welcome Section -->
 <section class="dashboard-banner">
+
+    <p class="hero-label">
+        Restaurant Management Portal
+    </p>
+
     <h1>Administrator Dashboard</h1>
-    <p class="mb-0">Welcome, {{ user.username }}!</p>
+
+    <p>
+        Welcome back, {{ user.username }}!
+    </p>
+
+    <p>
+        Manage your restaurant operations from
+        one central location.
+    </p>
+
+    <span class="dashboard-role">
+        <i class="bi bi-shield-check me-1"
+           aria-hidden="true"></i>
+
+        {% if user.is_superuser %}
+            Administrator Access
+        {% else %}
+            Staff Access
+        {% endif %}
+    </span>
+
 </section>
 
 <!-- Management Features -->
-<h2 class="page-heading">Restaurant Operations</h2>
+<section class="py-3">
 
-<div class="row g-3">
+    <h2 class="page-heading">
+        Restaurant Operations
+    </h2>
 
-    <!-- Menu -->
-    <div class="col-md-4">
-        <div class="management-card">
-            <h3>Menu Management</h3>
-            <p>View, add, edit, and remove menu items.</p>
+    <p class="page-description">
+        Select a management tool to get started.
+    </p>
 
-            <a href="{% url 'menu_list' %}" class="btn btn-primary">
-                Manage Menu
-            </a>
+    <div class="row g-4">
+
+        <!-- Menu Management -->
+        <div class="col-md-6 col-lg-4">
+
+            <article class="management-card">
+
+                <div class="feature-icon">
+                    <i class="bi bi-journal-text"
+                       aria-hidden="true"></i>
+                </div>
+
+                <h3>Menu Management</h3>
+
+                <p>
+                    View, add, edit, and remove
+                    restaurant menu items.
+                </p>
+
+                <a href="{% url 'menu_list' %}"
+                   class="btn btn-primary">
+
+                    Manage Menu
+                    <i class="bi bi-arrow-right ms-1"
+                       aria-hidden="true"></i>
+
+                </a>
+
+            </article>
+
         </div>
+
+        <!-- Recipes -->
+        <div class="col-md-6 col-lg-4">
+
+            <article class="management-card">
+
+                <div class="feature-icon">
+                    <i class="bi bi-book"
+                       aria-hidden="true"></i>
+                </div>
+
+                <h3>Recipes</h3>
+
+                <p>
+                    View restaurant recipes and
+                    detailed recipe information.
+                </p>
+
+                <a href="{% url 'recipe' %}"
+                   class="btn btn-primary">
+
+                    View Recipes
+                    <i class="bi bi-arrow-right ms-1"
+                       aria-hidden="true"></i>
+
+                </a>
+
+            </article>
+
+        </div>
+
+        <!-- Inventory -->
+        <div class="col-md-6 col-lg-4">
+
+            <article class="management-card">
+
+                <div class="feature-icon">
+                    <i class="bi bi-box-seam"
+                       aria-hidden="true"></i>
+                </div>
+
+                <h3>Inventory</h3>
+
+                <p>
+                    View and manage restaurant
+                    inventory and supplies.
+                </p>
+
+                <a href="{% url 'inventory_list' %}"
+                   class="btn btn-primary">
+
+                    Manage Inventory
+                    <i class="bi bi-arrow-right ms-1"
+                       aria-hidden="true"></i>
+
+                </a>
+
+            </article>
+
+        </div>
+
+        <!-- Customer Inquiries -->
+        <div class="col-md-6 col-lg-4">
+
+            <article class="management-card">
+
+                <div class="feature-icon">
+                    <i class="bi bi-chat-dots"
+                       aria-hidden="true"></i>
+                </div>
+
+                <h3>Customer Inquiries</h3>
+
+                <p>
+                    View, accept, and reject
+                    customer event inquiries.
+                </p>
+
+                <a href="{% url 'staff_inquiries' %}"
+                   class="btn btn-primary">
+
+                    Manage Inquiries
+                    <i class="bi bi-arrow-right ms-1"
+                       aria-hidden="true"></i>
+
+                </a>
+
+            </article>
+
+        </div>
+
+        <!-- Superuser Management -->
+        {% if user.is_superuser %}
+
+        <div class="col-md-6 col-lg-4">
+
+            <article class="management-card">
+
+                <div class="feature-icon">
+                    <i class="bi bi-people"
+                       aria-hidden="true"></i>
+                </div>
+
+                <h3>User Accounts</h3>
+
+                <p>
+                    Manage user accounts
+                    and permissions.
+                </p>
+
+                <a href="{% url 'admin:index' %}"
+                   class="btn btn-primary">
+
+                    Manage Users
+                    <i class="bi bi-arrow-right ms-1"
+                       aria-hidden="true"></i>
+
+                </a>
+
+            </article>
+
+        </div>
+
+        {% endif %}
+
     </div>
 
-    <!-- Recipes -->
-    <div class="col-md-4">
-        <div class="management-card">
-            <h3>Recipes</h3>
-            <p>View restaurant recipes and recipe information.</p>
-
-            <a href="{% url 'recipe' %}" class="btn btn-primary">
-                View Recipes
-            </a>
-        </div>
-    </div>
-
-    <!-- Inventory -->
-    <div class="col-md-4">
-        <div class="management-card">
-            <h3>Inventory</h3>
-            <p>View and manage restaurant inventory.</p>
-
-            <a href="{% url 'inventory_list' %}" class="btn btn-primary">
-                Manage Inventory
-            </a>
-        </div>
-    </div>
-
-    <!-- Customer Inquiries -->
-    <div class="col-md-4">
-        <div class="management-card">
-            <h3>Customer Inquiries</h3>
-            <p>View, accept, and reject customer event inquiries.</p>
-
-            <a href="{% url 'staff_inquiries' %}" class="btn btn-primary">
-                Manage Inquiries
-            </a>
-        </div>
-    </div>
-
-    <!-- User Accounts -->
-    {% if user.is_superuser %}
-    <div class="col-md-4">
-        <div class="management-card">
-            <h3>User Accounts</h3>
-            <p>Manage user accounts and permissions.</p>
-
-            <a href="{% url 'admin:index' %}" class="btn btn-primary">
-                Manage Users
-            </a>
-        </div>
-    </div>
-    {% endif %}
-
-</div>
+</section>
 
 {% endblock %}

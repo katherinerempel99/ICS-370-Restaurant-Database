@@ -1,64 +1,132 @@
 
 {% extends "base.html" %}
 
-{% block title %}Register{% endblock %}
+{% block title %}Register | Restaurant Management{% endblock %}
 
 {% block content %}
 
 <div class="auth-wrapper">
-    <div class="auth-card">
 
-        <h1 class="auth-heading text-center mb-4">
-            Create Account
-        </h1>
+    <div class="auth-card registration-card">
 
+        <!-- Registration Header -->
+        <div class="text-center mb-4">
+
+            <div class="feature-icon">
+                <i class="bi bi-person-plus"
+                   aria-hidden="true"></i>
+            </div>
+
+            <h1 class="auth-heading">
+                Join Us
+            </h1>
+
+            <p class="text-muted mb-0">
+                Create your restaurant account to get started.
+            </p>
+
+        </div>
+
+        <!-- Registration Form -->
         <form method="POST">
+
             {% csrf_token %}
 
             {% for error in form.non_field_errors %}
+
                 <div class="alert alert-danger" role="alert">
+
+                    <i class="bi bi-exclamation-circle me-2"
+                       aria-hidden="true"></i>
+
                     {{ error }}
+
                 </div>
+
             {% endfor %}
 
+            <!-- Django Form Fields -->
             {% for field in form %}
 
-                <div class="mb-3">
+                <div class="mb-4">
 
-                    <label for="{{ field.id_for_label }}" class="form-label">
+                    <label for="{{ field.id_for_label }}"
+                           class="form-label">
+
                         {{ field.label }}
+
                     </label>
 
                     {{ field }}
 
                     {% if field.help_text %}
+
                         <div class="form-text">
                             {{ field.help_text }}
                         </div>
+
                     {% endif %}
 
                     {% for error in field.errors %}
-                        <div class="text-danger small" role="alert">
+
+                        <div class="text-danger small mt-2"
+                             role="alert">
+
+                            <i class="bi bi-exclamation-circle me-1"
+                               aria-hidden="true"></i>
+
                             {{ error }}
+
                         </div>
+
                     {% endfor %}
 
                 </div>
 
             {% endfor %}
 
-            <button type="submit" class="btn btn-primary w-100">
+            <button type="submit"
+                    class="btn btn-primary w-100 py-3">
+
+                <i class="bi bi-person-plus me-2"
+                   aria-hidden="true"></i>
+
                 Create Account
+
             </button>
 
         </form>
 
-        <p class="text-center mt-4 mb-0">
+        <!-- Login Link -->
+        <div class="auth-divider"></div>
+
+        <p class="text-center mb-3">
             Already have an account?
-            <a href="{% url 'login' %}">Sign In</a>
         </p>
 
+        <a href="{% url 'login' %}"
+           class="btn btn-outline-brand w-100 py-2">
+
+            Sign In
+
+        </a>
+
+        <div class="text-center mt-4">
+
+            <a href="{% url 'home' %}"
+               class="auth-back-link">
+
+                <i class="bi bi-arrow-left me-1"
+                   aria-hidden="true"></i>
+
+                Back to Home
+
+            </a>
+
+        </div>
+
     </div>
+
 </div>
 
 {% endblock %}

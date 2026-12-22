@@ -1,187 +1,817 @@
 
 {% extends "base.html" %}
 
-{% block title %}
-Inventory Management
-{% endblock %}
+{% block title %}Inventory | Restaurant Management{% endblock %}
 
 {% block content %}
-<div class="container mt-4">
+
+<!-- Page Banner -->
+<section class="dashboard-banner">
+
+    <p class="hero-label">Restaurant Operations</p>
+
     <h1>Inventory Management</h1>
-    {% if messages %}
-        {% for message in messages %}
-            <div class="alert alert-{{ message.tags|default:'info' }}" role="alert">
-                {{ message }}
-            </div>
-        {% endfor %}
+
+    <p>
+        Manage restaurant inventory, stock quantities,
+        and store locations.
+    </p>
+
+    {% if user.is_authenticated and user.is_staff %}
+
+    <span class="dashboard-role">
+        <i class="bi bi-shield-check me-1"
+           aria-hidden="true"></i>
+        Staff Access
+    </span>
+
     {% endif %}
 
-    <p>View restaurant items and store locations.</p>
+</section>
 
-    <h3 class="mt-4">Add Inventory</h3>
 
-        <form method="POST" class="mb-4">
+<!-- Success and Error Messages -->
+{% for message in messages %}
+
+<div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show"
+     role="alert">
+
+    {{ message }}
+
+    <button type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Close">
+    </button>
+
+</div>
+
+{% endfor %}
+
+
+<!-- Inventory Summary -->
+<section class="row g-3 mb-4"
+         aria-label="Inventory summary">
+
+    <!-- Inventory Records -->
+    <div class="col-md-4">
+
+        <div class="recipe-stat">
+
+            <div class="recipe-stat-icon">
+
+                <i class="bi bi-box-seam"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <div>
+
+                <span class="recipe-stat-label">
+                    Inventory Records
+                </span>
+
+                <span class="recipe-stat-value">
+                    {{ inventory_records|length }}
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Available Items -->
+    <div class="col-md-4">
+
+        <div class="recipe-stat">
+
+            <div class="recipe-stat-icon">
+
+                <i class="bi bi-basket"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <div>
+
+                <span class="recipe-stat-label">
+                    Available Item Types
+                </span>
+
+                <span class="recipe-stat-value">
+                    {{ items|length }}
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Store Locations -->
+    <div class="col-md-4">
+
+        <div class="recipe-stat">
+
+            <div class="recipe-stat-icon">
+
+                <i class="bi bi-shop"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <div>
+
+                <span class="recipe-stat-label">
+                    Store Locations
+                </span>
+
+                <span class="recipe-stat-value">
+                    {{ stores|length }}
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Add Inventory -->
+<section class="card management-panel mb-4">
+
+    <div class="card-header management-panel-header">
+
+        <div class="d-flex align-items-center gap-2">
+
+            <i class="bi bi-plus-circle"
+               aria-hidden="true"></i>
+
+            <h2 class="h5 mb-0">
+                Add Inventory
+            </h2>
+
+        </div>
+
+    </div>
+
+    <div class="card-body">
+
+        <p class="text-muted mb-4">
+            Select an item and store location,
+            then enter the inventory quantity.
+        </p>
+
+        <form method="POST">
+
             {% csrf_token %}
 
-            <div class="mb-3">
-                <label for="itemID" class="form-label">Select Item</label>
-                <select name="itemID" id="itemID" class="form-select" required>
-                    <option value="">Choose an item</option>
-                    {% for Item in items %}
-                    <option value="{{ Item.itemID }}">
-                        {{ Item.itemName }} ({{ Item.itemID }})
-                    </option>
-                    {% endfor %}
-                </select>
+            <div class="row g-3">
+
+                <!-- Select Item -->
+                <div class="col-md-4">
+
+                    <label for="itemID"
+                           class="form-label">
+                        Select Item
+                    </label>
+
+                    <select name="itemID"
+                            id="itemID"
+                            class="form-select"
+                            required>
+
+                        <option value="">
+                            Choose an item
+                        </option>
+
+                        {% for Item in items %}
+
+                        <option value="{{ Item.itemID }}">
+
+                            {{ Item.itemName }}
+                            ({{ Item.itemID }})
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <!-- Select Store -->
+                <div class="col-md-5">
+
+                    <label for="storeID"
+                           class="form-label">
+                        Select Store
+                    </label>
+
+                    <select name="storeID"
+                            id="storeID"
+                            class="form-select"
+                            required>
+
+                        <option value="">
+                            Choose a store
+                        </option>
+
+                        {% for Store in stores %}
+
+                        <option value="{{ Store.storeID }}">
+
+                            {{ Store.address }}
+                            ({{ Store.storeID }})
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <!-- Quantity -->
+                <div class="col-md-3">
+
+                    <label for="quantity"
+                           class="form-label">
+                        Quantity
+                    </label>
+
+                    <input type="number"
+                           name="quantity"
+                           id="quantity"
+                           class="form-control"
+                           min="0"
+                           max="999999.99"
+                           step="0.01"
+                           placeholder="0.00"
+                           required>
+
+                </div>
+
+                <!-- Submit -->
+                <div class="col-12 mt-4">
+
+                    <button type="submit"
+                            class="btn btn-primary px-4">
+
+                        <i class="bi bi-plus-circle me-1"
+                           aria-hidden="true"></i>
+
+                        Add Inventory
+
+                    </button>
+
+                </div>
+
             </div>
 
-            <div class="mb-3">
-                <label for="storeID" class="form-label">Select Store</label>
-                <select name="storeID" id="storeID" class="form-select" required>
-                    <option value="">Choose a store</option>
-                    {% for Store in stores %}
-                    <option value="{{ Store.storeID }}">
-                        {{ Store.address }} ({{ Store.storeID }})
-                    </option>
-                    {% endfor %}
-                </select>
-            </div>
-
-            <div class="mb-3">
-                <label for="quantity" class="form-label">Quantity</label>
-                <input
-                    type="number"
-                    name="quantity"
-                    id="quantity"
-                    class="form-control"
-                    min="0"
-                    max="999999.99"
-                    step="0.01"
-                    required
-                >
-            </div>
-
-            <button type="submit" class="btn btn-primary">
-                Add Inventory
-            </button>
         </form>
 
-    <h3 class="mt-4">Current Inventory</h3>
+    </div>
 
-    <table class="table table-striped table-bordered">
-        <thead class="thead-dark">
-            <tr>
-                <th>Item ID</th>
-                <th>Item Name</th>
-                <th>Store ID</th>
-                <th>Store Address</th>
-                <th>Quantity</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for record in inventory_records %}
-            <tr>
-                <td>{{ record.itemID }}</td>
-                <td>{{ record.itemName }}</td>
-                <td>{{ record.storeID }}</td>
-                <td>{{ record.address }}</td>
-                <td>{{ record.quantity }}</td>
-                <td>
-                    <form method="POST">
-                        {% csrf_token %}
-
-                        <input type="hidden"
-                            name="action"
-                            value="update">
-
-                        <input type="hidden"
-                            name="itemID"
-                            value="{{ record.itemID }}">
-
-                        <input type="hidden"
-                            name="storeID"
-                            value="{{ record.storeID }}">
-
-                        <div class="d-flex gap-2">
-                            <input
-                                type="number"
-                                name="quantity"
-                                class="form-control form-control-sm"
-                                value="{{ record.quantity }}"
-                                min="0"
-                                max="999999.99"
-                                step="0.01"
-                                required
-                            >
-
-                            <button
-                                type="submit"
-                                class="btn btn-warning btn-sm"
-                            >
-                                Update
-                            </button>
-                        </div>
-                    </form>
-
-                    <form method="POST" class="mt-2">
-                        {% csrf_token %}
-
-                        <input type="hidden" name="action" value="delete">
-
-                        <input type="hidden"
-                            name="itemID"
-                            value="{{ record.itemID }}">
-
-                        <input type="hidden"
-                            name="storeID"
-                            value="{{ record.storeID }}">
-
-                        <button
-                            type="submit"
-                            class="btn btn-danger btn-sm"
-                            onclick="return confirm('Are you sure you want to delete this inventory record? This action cannot be undone.');"
-                        >
-                            Delete
-                        </button>
-
-                    </form>
-
-                </td>
-            </tr>
-            {% empty %}
-            <tr>
-                <td colspan="6" class="text-center">
-                    No inventory records available.
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+</section>
 
 
-    <h3 class="mt-4">Store Locations</h3>
-    <table class="table table-striped table-bordered">
-        <thead class="thead-dark">
-            <tr>
-                <th>Store ID</th>
-                <th>Address</th>
-                <th>Hours</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for Store in stores %}
-            <tr>
-                <td>{{ Store.storeID }}</td>
-                <td>{{ Store.address }}</td>
-                <td>{{ Store.hours|default:"Not available" }}</td>
-            </tr>
-            {% empty %}
-            <tr>
-                <td colspan="3">No stores available.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</div>
+<!-- Current Inventory -->
+<section class="card management-panel mb-4">
+
+    <div class="card-header management-panel-header">
+
+        <div class="d-flex align-items-center gap-2">
+
+            <i class="bi bi-box-seam"
+               aria-hidden="true"></i>
+
+            <h2 class="h5 mb-0">
+                Current Inventory
+            </h2>
+
+        </div>
+
+    </div>
+
+    <div class="card-body">
+
+        <!-- Inventory Toolbar -->
+        <div class="row g-3 align-items-end mb-4">
+
+            <!-- Record Counter -->
+            <div class="col-lg-4">
+
+                <div class="record-summary">
+
+                    <span class="record-label">
+                        Total Inventory Records
+                    </span>
+
+                    <span class="record-count">
+                        {{ inventory_records|length }}
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- Search Inventory -->
+            <div class="col-md-6 col-lg-4">
+
+                <label for="inventorySearch"
+                       class="form-label">
+                    Search Inventory
+                </label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text">
+
+                        <i class="bi bi-search"
+                           aria-hidden="true"></i>
+
+                    </span>
+
+                    <input type="search"
+                           id="inventorySearch"
+                           class="form-control"
+                           placeholder="Search items, IDs, addresses...">
+
+                </div>
+
+            </div>
+
+            <!-- Filter by Store -->
+            <div class="col-md-6 col-lg-4">
+
+                <label for="inventoryStoreFilter"
+                       class="form-label">
+                    Filter by Store
+                </label>
+
+                <select id="inventoryStoreFilter"
+                        class="form-select">
+
+                    <option value="">
+                        All Stores
+                    </option>
+
+                    {% for Store in stores %}
+
+                    <option value="{{ Store.storeID }}">
+
+                        {{ Store.address }}
+                        ({{ Store.storeID }})
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- Search Status -->
+            <div class="col-12">
+
+                <div id="inventorySearchStatus"
+                     class="form-text"
+                     aria-live="polite">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Inventory Table -->
+        <div class="table-responsive">
+
+            <table id="inventoryTable"
+                   class="table restaurant-table table-hover align-middle mb-0">
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">Item ID</th>
+                        <th scope="col">Item Name</th>
+                        <th scope="col">Store ID</th>
+                        <th scope="col">Store Address</th>
+                        <th scope="col">Quantity</th>
+                        <th scope="col">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for record in inventory_records %}
+
+                    <tr class="inventory-record"
+                        data-store-id="{{ record.storeID }}">
+
+                        <!-- Item ID -->
+                        <td>
+
+                            <span class="menu-id">
+                                {{ record.itemID }}
+                            </span>
+
+                        </td>
+
+                        <!-- Item Name -->
+                        <td>
+
+                            <strong class="menu-item-name">
+                                {{ record.itemName }}
+                            </strong>
+
+                        </td>
+
+                        <!-- Store ID -->
+                        <td>
+
+                            <span class="menu-category">
+                                {{ record.storeID }}
+                            </span>
+
+                        </td>
+
+                        <!-- Store Address -->
+                        <td>
+                            {{ record.address }}
+                        </td>
+
+                        <!-- Quantity -->
+                        <td>
+
+                            <span class="menu-price">
+                                {{ record.quantity }}
+                            </span>
+
+                        </td>
+
+                        <!-- Inventory Actions -->
+                        <td class="inventory-actions">
+
+                            <!-- Update Inventory -->
+                            <form method="POST">
+
+                                {% csrf_token %}
+
+                                <input type="hidden"
+                                       name="action"
+                                       value="update">
+
+                                <input type="hidden"
+                                       name="itemID"
+                                       value="{{ record.itemID }}">
+
+                                <input type="hidden"
+                                       name="storeID"
+                                       value="{{ record.storeID }}">
+
+                                <label for="inventoryQuantity-{{ forloop.counter }}"
+                                       class="visually-hidden">
+
+                                    Quantity for
+                                    {{ record.itemName }}
+                                    at store {{ record.storeID }}
+
+                                </label>
+
+                                <div class="d-flex gap-2">
+
+                                    <input type="number"
+                                           name="quantity"
+                                           id="inventoryQuantity-{{ forloop.counter }}"
+                                           class="form-control form-control-sm inventory-quantity-input"
+                                           value="{{ record.quantity }}"
+                                           min="0"
+                                           max="999999.99"
+                                           step="0.01"
+                                           required>
+
+                                    <button type="submit"
+                                            class="btn btn-gold btn-sm text-nowrap">
+
+                                        <i class="bi bi-pencil me-1"
+                                           aria-hidden="true"></i>
+
+                                        Update
+
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+
+                            <!-- Delete Inventory -->
+                            <form method="POST"
+                                  class="mt-2"
+                                  onsubmit="return confirm('Are you sure you want to delete this inventory record? This action cannot be undone.');">
+
+                                {% csrf_token %}
+
+                                <input type="hidden"
+                                       name="action"
+                                       value="delete">
+
+                                <input type="hidden"
+                                       name="itemID"
+                                       value="{{ record.itemID }}">
+
+                                <input type="hidden"
+                                       name="storeID"
+                                       value="{{ record.storeID }}">
+
+                                <button type="submit"
+                                        class="btn btn-outline-danger btn-sm">
+
+                                    <i class="bi bi-trash me-1"
+                                       aria-hidden="true"></i>
+
+                                    Delete
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <!-- Empty Inventory -->
+                    <tr>
+
+                        <td colspan="6">
+
+                            <div class="empty-state">
+
+                                <i class="bi bi-box"
+                                   aria-hidden="true"></i>
+
+                                <h3>No Inventory Records</h3>
+
+                                <p class="text-muted mb-0">
+                                    There are currently no inventory
+                                    records available.
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    <!-- Empty Search Results -->
+                    <tr id="inventoryEmptySearch"
+                        hidden>
+
+                        <td colspan="6">
+
+                            <div class="empty-state">
+
+                                <i class="bi bi-search"
+                                   aria-hidden="true"></i>
+
+                                <h3>No Matching Inventory</h3>
+
+                                <p class="text-muted mb-0">
+                                    Try another search or select
+                                    a different store.
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Store Locations -->
+<section class="card management-panel">
+
+    <div class="card-header management-panel-header">
+
+        <div class="d-flex align-items-center gap-2">
+
+            <i class="bi bi-geo-alt"
+               aria-hidden="true"></i>
+
+            <h2 class="h5 mb-0">
+                Store Locations
+            </h2>
+
+        </div>
+
+    </div>
+
+    <div class="card-body">
+
+        <p class="text-muted mb-4">
+            View registered restaurant locations
+            and their operating hours.
+        </p>
+
+        <div class="table-responsive">
+
+            <table class="table restaurant-table table-hover align-middle mb-0">
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">Store ID</th>
+                        <th scope="col">Address</th>
+                        <th scope="col">Operating Hours</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for Store in stores %}
+
+                    <tr>
+
+                        <td>
+
+                            <span class="menu-id">
+                                {{ Store.storeID }}
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <i class="bi bi-geo-alt me-2 text-muted"
+                               aria-hidden="true"></i>
+
+                            {{ Store.address }}
+
+                        </td>
+
+                        <td>
+
+                            <i class="bi bi-clock me-2 text-muted"
+                               aria-hidden="true"></i>
+
+                            {{ Store.hours|default:"Not available" }}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="3">
+
+                            <div class="empty-state">
+
+                                <i class="bi bi-shop"
+                                   aria-hidden="true"></i>
+
+                                <h3>No Stores Available</h3>
+
+                                <p class="text-muted mb-0">
+                                    No restaurant locations
+                                    have been listed.
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Inventory Search and Store Filtering -->
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput =
+        document.getElementById("inventorySearch");
+
+    const storeFilter =
+        document.getElementById("inventoryStoreFilter");
+
+    const searchStatus =
+        document.getElementById("inventorySearchStatus");
+
+    const emptySearch =
+        document.getElementById("inventoryEmptySearch");
+
+    const rows = Array.from(
+        document.querySelectorAll(".inventory-record")
+    );
+
+    if (!searchInput || !storeFilter ||
+        !searchStatus || !emptySearch ||
+        rows.length === 0) {
+
+        return;
+
+    }
+
+    function filterInventory() {
+
+        const query =
+            searchInput.value.trim().toLowerCase();
+
+        const selectedStore =
+            storeFilter.value;
+
+        let visibleCount = 0;
+
+        rows.forEach(function (row) {
+
+            const content = Array.from(row.cells)
+                .slice(0, 5)
+                .map(cell => cell.textContent)
+                .join(" ")
+                .toLowerCase();
+
+            const matchesSearch =
+                content.includes(query);
+
+            const matchesStore =
+                selectedStore === "" ||
+                row.dataset.storeId === selectedStore;
+
+            const matches =
+                matchesSearch && matchesStore;
+
+            row.hidden = !matches;
+
+            if (matches) {
+
+                visibleCount++;
+
+            }
+
+        });
+
+        emptySearch.hidden = visibleCount !== 0;
+
+        searchStatus.textContent =
+            query || selectedStore
+                ? `Showing ${visibleCount} of ${rows.length} inventory records.`
+                : "";
+
+    }
+
+    searchInput.addEventListener(
+        "input",
+        filterInventory
+    );
+
+    storeFilter.addEventListener(
+        "change",
+        filterInventory
+    );
+
+    filterInventory();
+
+});
+
+</script>
+
 {% endblock %}

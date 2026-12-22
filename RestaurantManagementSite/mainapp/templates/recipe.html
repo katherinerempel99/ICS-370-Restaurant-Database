@@ -1,66 +1,567 @@
+
 {% extends "base.html" %}
-{% block title %} Recipe {% endblock %}
+
+{% block title %}Recipes | Restaurant Management{% endblock %}
+
 {% block content %}
-<h1>Recipe page</h1>
-{% if messages %}
-    {% for message in messages %}
-        <div class="alert alert-{{ message.tags|default:'info' }}" role="alert">
-            {{ message }}
+
+<!-- Page Banner -->
+<section class="dashboard-banner">
+
+    <p class="hero-label">
+        Restaurant Operations
+    </p>
+
+    <h1>Recipe Management</h1>
+
+    <p>
+        Explore and manage restaurant recipes,
+        ingredients, and preparation instructions.
+    </p>
+
+    {% if user.is_authenticated and user.is_staff %}
+
+    <span class="dashboard-role">
+        <i class="bi bi-shield-check me-1"
+           aria-hidden="true"></i>
+        Staff Access
+    </span>
+
+    {% endif %}
+
+</section>
+
+
+<!-- Success and Error Messages -->
+{% for message in messages %}
+
+<div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show"
+     role="alert">
+
+    {{ message }}
+
+    <button type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Close">
+    </button>
+
+</div>
+
+{% endfor %}
+
+
+<!-- Recipe Toolbar -->
+<div class="menu-toolbar">
+
+    <div class="record-summary">
+
+        <span class="record-label">
+            Total Recipes
+        </span>
+
+        <span class="record-count">
+            {{ recipes|length }}
+        </span>
+
+    </div>
+
+    <div class="menu-search">
+
+        <label for="recipeSearch" class="form-label">
+            Search Recipes
+        </label>
+
+        <div class="input-group">
+
+            <span class="input-group-text">
+                <i class="bi bi-search"
+                   aria-hidden="true"></i>
+            </span>
+
+            <input type="search"
+                   id="recipeSearch"
+                   class="form-control"
+                   placeholder="Search recipes, categories...">
+
         </div>
-    {% endfor %}
-{% endif %}
-<ul>
-    {% for recipe in recipes %}
-    <li>
-        <strong>{{ recipe.name }}</strong> ({{ recipe.category }})
-        <br>
-        Serves {{ recipe.servings }} · ${{ recipe.price }}
-        <br>
-        <strong>Ingredients:</strong>
-        <ul>
-            {% for ingredient in recipe.ingredients %}
-            {% for name, amount in ingredient.items %}
-            <li>{{ name }}</li>
-            {% endfor %}
-            {% endfor %}
-        </ul>
-        <strong>Instructions:</strong>
-        {{ recipe.instructions|linebreaks }}
 
-        <strong>Nutrition facts:</strong>
-        <p>{{ recipe.nutrition }}</p>
+        <div id="recipeSearchStatus"
+             class="form-text"
+             aria-live="polite">
+        </div>
 
-        <details class="mb-3">
-            <summary>Edit recipe</summary>
-            <form method="POST" class="mt-2">
-                {% csrf_token %}
-                <input type="hidden" name="action" value="edit">
-                <input type="hidden" name="recipeID" value="{{ recipe.id }}">
+    </div>
 
-                <div class="mb-2">
-                    <label class="form-label">Name</label>
-                    <input type="text" name="recipeName" maxlength="64" class="form-control" value="{{ recipe.name }}" required>
+</div>
+
+
+<!-- Recipe Collection -->
+<section id="recipeCollection">
+
+    <div class="row g-4">
+
+        {% for recipe in recipes %}
+
+        <div class="col-12 recipe-record"
+             data-recipe-name="{{ recipe.name }}"
+             data-recipe-category="{{ recipe.category }}">
+
+            <article class="card management-panel recipe-card">
+
+                <!-- Recipe Header -->
+                <div class="card-header management-panel-header">
+
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+
+                        <div class="d-flex align-items-center gap-2">
+
+                            <i class="bi bi-journal-bookmark"
+                               aria-hidden="true"></i>
+
+                            <h2 class="recipe-title mb-0">
+                                {{ recipe.name }}
+                            </h2>
+
+                        </div>
+
+                        <span class="recipe-category">
+                            {{ recipe.category }}
+                        </span>
+
+                    </div>
+
                 </div>
-                <div class="mb-2">
-                    <label class="form-label">Servings</label>
-                    <input type="number" name="servings" min="1" class="form-control" value="{{ recipe.servings }}" required>
+
+
+                <div class="card-body">
+
+                    <!-- Recipe Summary -->
+                    <div class="row g-3 mb-4">
+
+                        <!-- Servings -->
+                        <div class="col-sm-6">
+
+                            <div class="recipe-stat">
+
+                                <div class="recipe-stat-icon">
+
+                                    <i class="bi bi-people"
+                                       aria-hidden="true"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <span class="recipe-stat-label">
+                                        Servings
+                                    </span>
+
+                                    <span class="recipe-stat-value">
+                                        {{ recipe.servings }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Price -->
+                        <div class="col-sm-6">
+
+                            <div class="recipe-stat">
+
+                                <div class="recipe-stat-icon">
+
+                                    <i class="bi bi-currency-dollar"
+                                       aria-hidden="true"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <span class="recipe-stat-label">
+                                        Recipe Price
+                                    </span>
+
+                                    <span class="recipe-stat-value">
+                                        ${{ recipe.price|floatformat:2 }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Ingredients -->
+                    <section class="recipe-section">
+
+                        <h3 class="recipe-section-heading">
+
+                            <i class="bi bi-basket me-2"
+                               aria-hidden="true"></i>
+
+                            Ingredients
+
+                        </h3>
+
+                        <ul class="ingredient-list">
+
+                            {% for ingredient in recipe.ingredients %}
+
+                                {% for name, amount in ingredient.items %}
+
+                                <li class="ingredient-tag">
+
+                                    <i class="bi bi-check2 me-1"
+                                       aria-hidden="true"></i>
+
+                                    {{ name }}
+
+                                </li>
+
+                                {% endfor %}
+
+                            {% empty %}
+
+                                <li class="text-muted">
+                                    No ingredients listed.
+                                </li>
+
+                            {% endfor %}
+
+                        </ul>
+
+                    </section>
+
+
+                    <!-- Preparation Instructions -->
+                    <section class="recipe-section">
+
+                        <h3 class="recipe-section-heading">
+
+                            <i class="bi bi-list-check me-2"
+                               aria-hidden="true"></i>
+
+                            Preparation Instructions
+
+                        </h3>
+
+                        <div class="recipe-instructions">
+
+                            {% if recipe.instructions %}
+
+                                {{ recipe.instructions|linebreaks }}
+
+                            {% else %}
+
+                                <p class="text-muted">
+                                    No preparation instructions provided.
+                                </p>
+
+                            {% endif %}
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Nutrition Facts -->
+                    <section class="recipe-nutrition">
+
+                        <h3 class="recipe-section-heading">
+
+                            <i class="bi bi-heart-pulse me-2"
+                               aria-hidden="true"></i>
+
+                            Nutrition Facts
+
+                        </h3>
+
+                        <p class="mb-0">
+
+                            {{ recipe.nutrition|default:"No nutrition information provided." }}
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- Edit Recipe -->
+                    <details class="recipe-editor">
+
+                        <summary>
+
+                            <span>
+
+                                <i class="bi bi-pencil-square me-2"
+                                   aria-hidden="true"></i>
+
+                                Edit Recipe
+
+                            </span>
+
+                            <i class="bi bi-chevron-down recipe-chevron"
+                               aria-hidden="true"></i>
+
+                        </summary>
+
+                        <div class="recipe-editor-body">
+
+                            <p class="text-muted mb-4">
+                                Update the recipe information below.
+                            </p>
+
+                            <form method="POST">
+
+                                {% csrf_token %}
+
+                                <input type="hidden"
+                                       name="action"
+                                       value="edit">
+
+                                <input type="hidden"
+                                       name="recipeID"
+                                       value="{{ recipe.id }}">
+
+                                <div class="row g-3">
+
+                                    <!-- Recipe Name -->
+                                    <div class="col-md-6">
+
+                                        <label for="recipeName-{{ forloop.counter }}"
+                                               class="form-label">
+                                            Recipe Name
+                                        </label>
+
+                                        <input type="text"
+                                               name="recipeName"
+                                               id="recipeName-{{ forloop.counter }}"
+                                               maxlength="64"
+                                               class="form-control"
+                                               value="{{ recipe.name }}"
+                                               required>
+
+                                    </div>
+
+                                    <!-- Servings -->
+                                    <div class="col-md-3">
+
+                                        <label for="servings-{{ forloop.counter }}"
+                                               class="form-label">
+                                            Servings
+                                        </label>
+
+                                        <input type="number"
+                                               name="servings"
+                                               id="servings-{{ forloop.counter }}"
+                                               min="1"
+                                               class="form-control"
+                                               value="{{ recipe.servings }}"
+                                               required>
+
+                                    </div>
+
+                                    <!-- Price -->
+                                    <div class="col-md-3">
+
+                                        <label for="price-{{ forloop.counter }}"
+                                               class="form-label">
+                                            Price ($)
+                                        </label>
+
+                                        <input type="number"
+                                               name="price"
+                                               id="price-{{ forloop.counter }}"
+                                               min="0"
+                                               step="0.01"
+                                               class="form-control"
+                                               value="{{ recipe.price }}"
+                                               required>
+
+                                    </div>
+
+                                    <!-- Instructions -->
+                                    <div class="col-12">
+
+                                        <label for="instructions-{{ forloop.counter }}"
+                                               class="form-label">
+                                            Preparation Instructions
+                                        </label>
+
+                                        <textarea name="instructions"
+                                                  id="instructions-{{ forloop.counter }}"
+                                                  rows="6"
+                                                  class="form-control">{{ recipe.instructions }}</textarea>
+
+                                    </div>
+
+                                    <!-- Nutrition -->
+                                    <div class="col-12">
+
+                                        <label for="nutrition-{{ forloop.counter }}"
+                                               class="form-label">
+                                            Nutrition Facts
+                                        </label>
+
+                                        <textarea name="nutrition"
+                                                  id="nutrition-{{ forloop.counter }}"
+                                                  rows="3"
+                                                  class="form-control">{{ recipe.nutrition }}</textarea>
+
+                                    </div>
+
+                                    <!-- Save Recipe -->
+                                    <div class="col-12 mt-4">
+
+                                        <button type="submit"
+                                                class="btn btn-primary px-4">
+
+                                            <i class="bi bi-check-circle me-1"
+                                               aria-hidden="true"></i>
+
+                                            Save Recipe
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </details>
+
                 </div>
-                <div class="mb-2">
-                    <label class="form-label">Price</label>
-                    <input type="number" name="price" min="0" step="0.01" class="form-control" value="{{ recipe.price }}" required>
+
+            </article>
+
+        </div>
+
+        {% empty %}
+
+        <!-- Empty Recipe Collection -->
+        <div class="col-12">
+
+            <div class="card management-panel">
+
+                <div class="empty-state">
+
+                    <i class="bi bi-journal-x"
+                       aria-hidden="true"></i>
+
+                    <h3>No Recipes Found</h3>
+
+                    <p class="text-muted mb-0">
+                        There are currently no recipes available.
+                    </p>
+
                 </div>
-                <div class="mb-2">
-                    <label class="form-label">Instructions</label>
-                    <textarea name="instructions" rows="6" class="form-control">{{ recipe.instructions }}</textarea>
-                </div>
-                <div class="mb-2">
-                    <label class="form-label">Nutrition facts</label>
-                    <textarea name="nutrition" rows="2" class="form-control">{{ recipe.nutrition }}</textarea>
-                </div>
-                <button type="submit" class="btn btn-primary">Save Recipe</button>
-            </form>
-        </details>
-    </li>
-    {% endfor %}
-</ul>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- Empty Search Results -->
+<div id="recipeEmptySearch"
+     class="card management-panel mt-4"
+     hidden>
+
+    <div class="empty-state">
+
+        <i class="bi bi-search"
+           aria-hidden="true"></i>
+
+        <h3>No Matching Recipes</h3>
+
+        <p class="text-muted mb-0">
+            Try searching for another recipe or category.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- Recipe Search -->
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput =
+        document.getElementById("recipeSearch");
+
+    const searchStatus =
+        document.getElementById("recipeSearchStatus");
+
+    const emptySearch =
+        document.getElementById("recipeEmptySearch");
+
+    const recipes = Array.from(
+        document.querySelectorAll(".recipe-record")
+    );
+
+    if (!searchInput || recipes.length === 0) {
+        return;
+    }
+
+    searchInput.addEventListener("input", function () {
+
+        const query = this.value.trim().toLowerCase();
+
+        let visibleCount = 0;
+
+        recipes.forEach(function (recipe) {
+
+            const name =
+                recipe.dataset.recipeName || "";
+
+            const category =
+                recipe.dataset.recipeCategory || "";
+
+            const ingredients =
+                recipe.querySelector(".ingredient-list");
+
+            const content = [
+                name,
+                category,
+                ingredients ? ingredients.textContent : ""
+            ].join(" ").toLowerCase();
+
+            const matches = content.includes(query);
+
+            recipe.hidden = !matches;
+
+            if (matches) {
+                visibleCount++;
+            }
+
+        });
+
+        emptySearch.hidden = visibleCount !== 0;
+
+        searchStatus.textContent = query
+            ? `Showing ${visibleCount} of ${recipes.length} recipes.`
+            : "";
+
+    });
+
+});
+
+</script>
+
 {% endblock %}

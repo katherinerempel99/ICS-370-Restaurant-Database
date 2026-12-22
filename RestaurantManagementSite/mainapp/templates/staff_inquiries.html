@@ -1,74 +1,481 @@
+
 {% extends "base.html" %}
 
-{% block title %}Manage Inquiries{% endblock %}
+{% block title %}Manage Inquiries | Restaurant Management{% endblock %}
 
 {% block content %}
 
-<h1>Manage Inquiries</h1>
-<p>View customer event inquiries.</p>
+<!-- Page Banner -->
+<section class="dashboard-banner">
 
+    <p class="hero-label">
+        Restaurant Operations
+    </p>
+
+    <h1>Manage Customer Inquiries</h1>
+
+    <p>
+        Review customer event requests
+        and manage pending inquiries.
+    </p>
+
+    {% if user.is_authenticated and user.is_staff %}
+
+    <span class="dashboard-role">
+
+        <i class="bi bi-shield-check me-1"
+           aria-hidden="true"></i>
+
+        Staff Access
+
+    </span>
+
+    {% endif %}
+
+</section>
+
+
+<!-- Success and Error Messages -->
 {% for message in messages %}
-    <div class="alert alert-info">
-        {{ message }}
-    </div>
+
+<div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show"
+     role="alert">
+
+    {{ message }}
+
+    <button type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Close">
+    </button>
+
+</div>
+
 {% endfor %}
 
-<div class="table-responsive">
-    <table class="table table-bordered table-striped">
-        <thead>
-            <tr>
-                <th>Inquiry ID</th>
-                <th>Customer</th>
-                <th>Phone</th>
-                <th>Email</th>
-                <th>Location</th>
-                <th>Event Date</th>
-                <th>Event Time</th>
-                <th>Details</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
 
-        <tbody>
-            {% for inquiry in inquiries %}
-                <tr>
-                    <td>{{ inquiry.inquiryID }}</td>
-                    <td>{{ inquiry.firstName }} {{ inquiry.lastName }}</td>
-                    <td>{{ inquiry.phoneNumber }}</td>
-                    <td>{{ inquiry.IEmail }}</td>
-                    <td>{{ inquiry.address }}</td>
-                    <td>{{ inquiry.iDate }}</td>
-                    <td>{{ inquiry.iTime }}</td>
-                    <td>{{ inquiry.iDescription }}</td>
-                    <td>
-                        <form method="POST"
-                              onsubmit="return confirm('Reject this inquiry?');">
+<!-- Inquiry Management Panel -->
+<section class="card management-panel">
 
-                            {% csrf_token %}
+    <div class="card-header management-panel-header">
 
-                            <input type="hidden"
-                                   name="inquiryID"
-                                   value="{{ inquiry.inquiryID }}">
+        <div class="d-flex align-items-center gap-2">
 
-                            <button type="submit"
-                                    name="action"
-                                    value="reject"
-                                    class="btn btn-danger btn-sm">
-                                Reject
-                            </button>
+            <i class="bi bi-inbox"
+               aria-hidden="true"></i>
 
-                        </form>
-                    </td>
-                </tr>
-            {% empty %}
-                <tr>
-                    <td colspan="9" class="text-center">
-                        No pending inquiries.
-                    </td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+            <h2 class="h5 mb-0">
+                Pending Customer Inquiries
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="card-body">
+
+        <!-- Inquiry Toolbar -->
+        <div class="menu-toolbar">
+
+            <div class="record-summary">
+
+                <span class="record-label">
+                    Pending Inquiries
+                </span>
+
+                <span class="record-count">
+                    {{ inquiries|length }}
+                </span>
+
+            </div>
+
+
+            <div class="menu-search">
+
+                <label for="inquirySearch"
+                       class="form-label">
+
+                    Search Inquiries
+
+                </label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text">
+
+                        <i class="bi bi-search"
+                           aria-hidden="true"></i>
+
+                    </span>
+
+                    <input type="search"
+                           id="inquirySearch"
+                           class="form-control"
+                           placeholder="Search customer, date, location...">
+
+                </div>
+
+                <div id="inquirySearchStatus"
+                     class="form-text"
+                     aria-live="polite">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Inquiry Information -->
+        <div class="inquiry-notice mb-4">
+
+            <i class="bi bi-info-circle me-1"
+               aria-hidden="true"></i>
+
+            Review the event information carefully
+            before taking action on an inquiry.
+
+        </div>
+
+
+        <!-- Customer Inquiry Table -->
+        <div class="table-responsive">
+
+            <table id="inquiryTable"
+                   class="table restaurant-table table-hover align-middle mb-0">
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">Inquiry ID</th>
+                        <th scope="col">Customer</th>
+                        <th scope="col">Contact Information</th>
+                        <th scope="col">Event Location</th>
+                        <th scope="col">Event Schedule</th>
+                        <th scope="col">Event Details</th>
+                        <th scope="col">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for inquiry in inquiries %}
+
+                    <tr class="inquiry-record">
+
+                        <!-- Inquiry ID -->
+                        <td>
+
+                            <span class="menu-id">
+
+                                {{ inquiry.inquiryID }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- Customer Name -->
+                        <td>
+
+                            <div class="inquiry-customer">
+
+                                <span class="inquiry-avatar">
+
+                                    <i class="bi bi-person"
+                                       aria-hidden="true"></i>
+
+                                </span>
+
+                                <strong class="menu-item-name">
+
+                                    {{ inquiry.firstName }}
+                                    {{ inquiry.lastName }}
+
+                                </strong>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- Contact Information -->
+                        <td>
+
+                            <div class="inquiry-contact">
+
+                                <div class="mb-2">
+
+                                    <i class="bi bi-telephone me-1"
+                                       aria-hidden="true"></i>
+
+                                    {{ inquiry.phoneNumber|default:"Not provided" }}
+
+                                </div>
+
+                                <div>
+
+                                    <i class="bi bi-envelope me-1"
+                                       aria-hidden="true"></i>
+
+                                    {{ inquiry.IEmail|default:"Not provided" }}
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- Event Location -->
+                        <td>
+
+                            <div class="inquiry-location">
+
+                                <i class="bi bi-geo-alt me-1"
+                                   aria-hidden="true"></i>
+
+                                {{ inquiry.address|default:"Not provided" }}
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- Event Date and Time -->
+                        <td>
+
+                            <div class="inquiry-schedule">
+
+                                <div class="mb-2">
+
+                                    <i class="bi bi-calendar-event me-1"
+                                       aria-hidden="true"></i>
+
+                                    <strong>
+
+                                        {{ inquiry.iDate }}
+
+                                    </strong>
+
+                                </div>
+
+                                <div class="text-muted">
+
+                                    <i class="bi bi-clock me-1"
+                                       aria-hidden="true"></i>
+
+                                    {{ inquiry.iTime }}
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- Event Details -->
+                        <td>
+
+                            <div class="inquiry-description">
+
+                                {{ inquiry.iDescription|default:"No additional details provided." }}
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- Inquiry Actions -->
+                        <td class="inquiry-actions">
+
+                            <form method="POST"
+                                  onsubmit="return confirm('Reject this inquiry?');">
+
+                                {% csrf_token %}
+
+                                <input type="hidden"
+                                       name="inquiryID"
+                                       value="{{ inquiry.inquiryID }}">
+
+                                <button type="submit"
+                                        name="action"
+                                        value="reject"
+                                        class="btn btn-outline-danger btn-sm text-nowrap">
+
+                                    <i class="bi bi-x-circle me-1"
+                                       aria-hidden="true"></i>
+
+                                    Reject
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <!-- No Pending Inquiries -->
+                    <tr>
+
+                        <td colspan="7">
+
+                            <div class="empty-state">
+
+                                <i class="bi bi-inbox"
+                                   aria-hidden="true"></i>
+
+                                <h3>No Pending Inquiries</h3>
+
+                                <p class="text-muted mb-0">
+
+                                    There are currently no
+                                    pending customer inquiries.
+
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+
+                    <!-- No Search Results -->
+                    <tr id="inquiryEmptySearch"
+                        hidden>
+
+                        <td colspan="7">
+
+                            <div class="empty-state">
+
+                                <i class="bi bi-search"
+                                   aria-hidden="true"></i>
+
+                                <h3>No Matching Inquiries</h3>
+
+                                <p class="text-muted mb-0">
+
+                                    Try searching for another
+                                    customer, date, or location.
+
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Back to Account -->
+<div class="mt-4">
+
+    <a href="{% url 'account' %}"
+       class="btn btn-outline-brand">
+
+        <i class="bi bi-arrow-left me-1"
+           aria-hidden="true"></i>
+
+        Back to Dashboard
+
+    </a>
+
 </div>
+
+
+<!-- Inquiry Search -->
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput =
+        document.getElementById("inquirySearch");
+
+    const searchStatus =
+        document.getElementById("inquirySearchStatus");
+
+    const emptySearch =
+        document.getElementById("inquiryEmptySearch");
+
+    const rows = Array.from(
+        document.querySelectorAll(".inquiry-record")
+    );
+
+    if (!searchInput ||
+        !searchStatus ||
+        !emptySearch ||
+        rows.length === 0) {
+
+        return;
+
+    }
+
+    function filterInquiries() {
+
+        const query =
+            searchInput.value.trim().toLowerCase();
+
+        let visibleCount = 0;
+
+        rows.forEach(function (row) {
+
+            const content = Array.from(row.cells)
+                .slice(0, 6)
+                .map(cell => cell.textContent)
+                .join(" ")
+                .replace(/\s+/g, " ")
+                .toLowerCase();
+
+            const matches =
+                content.includes(query);
+
+            row.hidden = !matches;
+
+            if (matches) {
+
+                visibleCount++;
+
+            }
+
+        });
+
+        emptySearch.hidden =
+            visibleCount !== 0;
+
+        searchStatus.textContent = query
+            ? `Showing ${visibleCount} of ${rows.length} inquiries.`
+            : "";
+
+    }
+
+    searchInput.addEventListener(
+        "input",
+        filterInquiries
+    );
+
+    filterInquiries();
+
+});
+
+</script>
 
 {% endblock %}
